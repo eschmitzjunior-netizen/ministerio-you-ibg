@@ -969,4 +969,195 @@
             atualizarStats();
           }, (err) => console.error('oracoes:', err));
         }
-      } else
+      } else {
+        loginEl.classList.remove('hidden');
+        painelEl.classList.add('hidden');
+        if (unsubJovens) { unsubJovens(); unsubJovens = null; }
+        if (unsubOracoes) { unsubOracoes(); unsubOracoes = null; }
+        jovens = []; oracoes = [];
+        renderAniversariantesPublica();
+      }
+    });
+
+    document.getElementById('form-login').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      mostrarMsgLogin('erro', '');
+      const email = document.getElementById('login-email').value.trim();
+      const senha = document.getElementById('login-senha').value;
+      if (!senha) {
+        await window.enviarLinkAcessoEmail();
+        return;
+      }
+      try {
+        await signInWithEmailAndPassword(auth, email, senha);
+      } catch {
+        mostrarMsgLogin('erro', 'E-mail ou senha inválidos. Você também pode usar "Receber link de acesso" ou "Criar/redefinir senha".');
+      }
+    });
+
+    window.fazerLogout = () => signOut(auth);
+
+    function resetModalJovem(modo) {
+      document.getElementById('form-jovem').reset();
+      document.getElementById('jv-id').value = '';
+      document.getElementById('jv-modo').value = modo;
+      document.getElementById('jv-tipo').value = 'Jovem';
+      fotoBase64Atual = '';
+      const prev = document.getElementById('jv-foto-preview');
+      prev.src = '';
+      prev.classList.add('hidden');
+      document.getElementById('jv-campos-lider').classList.toggle('hidden', modo !== 'admin');
+      atualizarTipoCadastro();
+    }
+
+    window.abrirModalCadastroJovem = () => {
+      resetModalJovem('publico');
+      document.getElementById('modal-jovem-titulo').textContent = 'Cadastro';
+      document.getElementById('modal-jovem').classList.remove('hidden');
+    };
+
+    window.abrirModalJovemAdmin = () => {
+      resetModalJovem('admin');
+      document.getElementById('modal-jovem-titulo').textContent = 'Novo Cadastro';
+      document.getElementById('modal-jovem').classList.remove('hidden');
+    };
+
+    window.fecharModalJovem = () => document.getElementById('modal-jovem').classList.add('hidden');
+
+    window.editarJovemPorId = (id) => {
+      const j = jovens.find(item => item.id === id);
+      if (!j) return;
+      resetModalJovem('admin');
+      document.getElementById('jv-id').value = j.id;
+      document.getElementById('jv-tipo').value = tipoCadastro(j);
+      document.getElementById('jv-nome').value = j.nome || '';
+      document.getElementById('jv-nasc').value = j.nascimento || '';
+      document.getElementById('jv-whatsapp').value = j.whatsapp || '';
+      document.getElementById('jv-nome-pai').value = j.nomePai || '';
+      document.getElementById('jv-whatsapp-pai').value = j.whatsappPai || '';
+      document.getElementById('jv-notas').value = j.notas || '';
+      document.getElementById('jv-sumido').checked = !!j.sumido;
+      if (j.fotoBase64) {
+        fotoBase64Atual = j.fotoBase64;
+        const prev = document.getElementById('jv-foto-preview');
+        prev.src = j.fotoBase64;
+        prev.classList.remove('hidden');
+      }
+      atualizarTipoCadastro();
+      document.getElementById('modal-jovem-titulo').textContent = 'Editar Cadastro';
+      document.getElementById('modal-jovem').classList.remove('hidden');
+    };
+
+    document.getElementById('form-jovem').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (salvandoJovem) return;
+      salvandoJovem = true;
+
+      const btnSubmit = e.target.querySelector('button[type="submit"]');
+      const textoOriginal = btnSubmit ? btnSubmit.textContent : 'Salvar';
+      if (btnSubmit) {
+        btnSubmit.disabled = true;
+        btnSubmit.textContent = 'Salvando...';
+      }
+
+      try {
+        const id = document.getElementById('jv-id').value;
+        const modo = document.getElementById('jv-modo').value;
+        const tipo = document.getElementById('jv-tipo').value;
+        const nascimento = document.getElementById('jv-nasc').value;
+        const faixa = tipo === 'Jovem' ? calcularFaixaPorNascimento(nascimento).faixa : tipo;
+        const nome = document.getElementById('jv-nome').value.trim();
+
+        const payload = {
+          tipo,
+          nome,
+          nascimento,
+          faixa,
+          whatsapp: document.getElementById('jv-whatsapp').value.trim(),
+          nomePai: tipo === 'Jovem' ? document.getElementById('jv-nome-pai').value.trim() : '',
+          whatsappPai: tipo === 'Jovem' ? document.getElementById('jv-whatsapp-pai').value.trim() : '',
+          fotoBase64: fotoBase64Atual || '',
+          notas: modo === 'admin' ? document.getElementById('jv-notas').value.trim() : '',
+          sumido: modo === 'admin' ? document.getElementById('jv-sumido').checked : false
+        };
+
+        if (id) {
+          await updateDoc(doc(db, 'jovens', id), payload);
+          await sincronizarAniversariante(id, nome, nascimento, tipo).catch(() => {});
+        } else {
+          const ref = await addDoc(collection(db, 'jovens'), { ...payload, criadoEm: serverTimestamp() });
+          await sincronizarAniversariante(ref.id, nome, nascimento, tipo).catch(() => {});
+        }
+
+        fecharModalJovem();
+        if (modo === 'publico') {
+          mostrarAvisoSistema('Cadastro enviado com sucesso!');
+          setTimeout(() => mostrarAvisoSistema(''), 4000);
+        }
+      } catch (err) {
+        console.error('Erro ao salvar:', err);
+        mostrarAvisoSistema('Não foi possível salvar: ' + (err.message || 'tente novamente.'));
+      } finally {
+        salvandoJovem = false;
+        if (btnSubmit) {
+          btnSubmit.disabled = false;
+          btnSubmit.textContent = textoOriginal;
+        }
+      }
+    });
+
+    window.alternarSumido = (id, status) => updateDoc(doc(db, 'jovens', id), { sumido: status });
+    window.marcarOracao = (id, lido) => updateDoc(doc(db, 'pedidos_oracao', id), { lido });
+    window.excluirDoc = async (col, id) => {
+      if (confirm('Deseja realmente excluir este item?')) {
+        await deleteDoc(doc(db, col, id));
+        if (col === 'jovens') await deleteDoc(doc(db, 'aniversariantes_mes', id)).catch(() => {});
+      }
+    };
+
+    document.getElementById('form-evento').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      await addDoc(collection(db, 'eventos'), {
+        titulo: document.getElementById('ev-titulo').value.trim(),
+        data: document.getElementById('ev-data').value,
+        hora: document.getElementById('ev-hora').value,
+        local: document.getElementById('ev-local').value.trim(),
+        faixa: document.getElementById('ev-faixa').value,
+        link: normalizarLink(document.getElementById('ev-link').value),
+        descricao: document.getElementById('ev-desc').value.trim(),
+        criadoEm: serverTimestamp()
+      });
+      e.target.reset();
+    });
+
+    document.getElementById('form-aviso').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      await addDoc(collection(db, 'avisos'), {
+        titulo: document.getElementById('av-titulo').value.trim(),
+        faixa: document.getElementById('av-faixa').value,
+        link: normalizarLink(document.getElementById('av-link').value),
+        mensagem: document.getElementById('av-mensagem').value.trim(),
+        criadoEm: serverTimestamp()
+      });
+      e.target.reset();
+    });
+
+    window.abrirModalOracao = () => document.getElementById('modal-oracao').classList.remove('hidden');
+    window.fecharModalOracao = () => document.getElementById('modal-oracao').classList.add('hidden');
+    document.getElementById('form-oracao').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      await addDoc(collection(db, 'pedidos_oracao'), {
+        nome: document.getElementById('or-nome').value.trim(),
+        pedido: document.getElementById('or-pedido').value.trim(),
+        anonimo: document.getElementById('or-anonimo').checked,
+        lido: false,
+        criadoEm: serverTimestamp()
+      });
+      e.target.reset();
+      fecharModalOracao();
+      mostrarAvisoSistema('Pedido enviado com carinho para a liderança!');
+      setTimeout(() => mostrarAvisoSistema(''), 4000);
+    });
+  </script>
+</body>
+</html>
