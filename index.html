@@ -4,1533 +4,293 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Ministério You | Igreja Batista Geração</title>
-  <!-- Tailwind CSS via CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Inter -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <!-- Configuração personalizada de cores e fonte -->
   <script>
     tailwind.config = {
       theme: {
         extend: {
-          fontFamily: { sans: ['Inter', 'sans-serif'] },
           colors: {
-            brand: {
-              dark: '#0B132B',
-              navy: '#14213D',
-              slate: '#1C2E52',
-              light: '#F8FAFC',
-              accent: '#3B82F6',
-              whatsapp: '#25D366',
-              whatsappDark: '#1DA851'
-            }
+            navy: '#141D38',
+            'navy-light': '#1E2B52'
           }
         }
       }
     };
   </script>
-  <style>
-    body {
-      font-family: 'Inter', sans-serif;
-      background-color: #F8FAFC;
-      color: #0B132B;
-    }
-    .tab-active {
-      background-color: #FFFFFF;
-      color: #0B132B;
-      box-shadow: 0 2px 8px rgba(11, 19, 43, 0.12);
-    }
-    .subtab-active {
-      border-bottom: 2px solid #0B132B;
-      color: #0B132B;
-      font-weight: 600;
-    }
-    /* Animação suave para modais e toasts */
-    @keyframes fadeInUp {
-      from { opacity: 0; transform: translateY(10px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    .animate-fade-in-up {
-      animation: fadeInUp 0.25s ease-out forwards;
-    }
-  </style>
 </head>
-<body class="min-h-screen flex flex-col">
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
 
-  <!-- =========================================================
-       CABEÇALHO PRINCIPAL (Identidade Visual Ministério You)
-       ========================================================= -->
-  <header class="bg-brand-dark text-white sticky top-0 z-40 shadow-lg border-b border-white/10">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-        
-        <!-- Logo + Título -->
-        <div class="flex items-center gap-3">
-          <!-- Logo vetorial em SVG fiel ao anexo (Ministério You | Igreja Batista Geração) -->
-          <div class="flex items-center bg-white px-3.5 py-2 rounded-xl shadow-sm shrink-0" title="Logo Ministério You | Igreja Batista Geração">
-            <svg class="h-10 w-auto" viewBox="0 0 230 90" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logo You Igreja Batista Geração">
-              <!-- Letra "y" -->
-              <path d="M12 31H24.5L32.5 50.5L40.5 31H52.5L37.5 64.5C34.8 70.5 31.2 73 24.8 73C22.2 73 19.6 72.5 17.5 71.7L19.8 63.2C21.2 63.7 22.4 64 23.8 64C26.1 64 27.5 62.8 28.4 60.4L12 31Z" fill="#141D38"/>
-              <!-- Letra "o" com impressão digital branca -->
-              <circle cx="71" cy="46.5" r="16.5" fill="#141D38"/>
-              <g stroke="#FFFFFF" stroke-width="1.65" stroke-linecap="round" fill="none">
-                <path d="M62.5 44C63 39.5 66.6 36.2 71 36.2C75.4 36.2 79 39.5 79.5 44"/>
-                <path d="M64.2 50.5C63.8 48.2 64.1 45.2 65.2 43C66.3 40.8 68.5 39.4 71 39.4C73.5 39.4 75.7 40.8 76.8 43C77.9 45.2 78.2 48.2 77.8 50.5"/>
-                <path d="M67.2 53.6C66.5 50.5 66.6 46.8 67.5 44.6C68.2 43 69.5 42.3 71 42.3C72.5 42.3 73.8 43 74.5 44.6C75.4 46.8 75.5 50.5 74.8 53.6"/>
-                <path d="M70.8 55.2C70.4 52.5 70.5 49.2 71 45.8"/>
-                <path d="M72.9 54.4C73.3 51.4 73.2 48.5 72.7 46.2"/>
-                <path d="M69 54.8C68.6 51.8 68.7 48.8 69.2 46.4"/>
-              </g>
-              <!-- Letra "u" -->
-              <path d="M91.5 31H103V48.8C103 52.3 104.8 54.2 108 54.2C111.2 54.2 113.2 52.3 113.2 48.6V31H124.7V62H113.9V57.8C111.9 60.8 108.5 62.7 104.1 62.7C96.2 62.7 91.5 57.5 91.5 49.2V31Z" fill="#141D38"/>
-
-              <!-- Linha vertical divisória -->
-              <line x1="143" y1="14" x2="143" y2="76" stroke="#141D38" stroke-width="2.2" stroke-linecap="round"/>
-
-              <!-- Símbolo geométrico (3 chevrons empilhados + retorno na base) -->
-              <g stroke="#141D38" stroke-width="5.2" stroke-linecap="square" stroke-linejoin="miter" fill="none">
-                <!-- Chevron superior -->
-                <path d="M161 36L185 13L209 36"/>
-                <!-- Chevron do meio -->
-                <path d="M161 52L185 29L209 52"/>
-                <!-- Chevron inferior com retorno geométrico -->
-                <path d="M161 68L185 45L209 68L196 80"/>
-                <path d="M174 58L186 70L198 58"/>
-              </g>
-            </svg>
-          </div>
-          <div>
-            <h1 class="text-lg sm:text-xl font-bold tracking-tight text-white">Ministério You <span class="text-blue-300 font-normal">|</span> Igreja Batista Geração</h1>
-            <p class="text-xs sm:text-sm text-slate-300">Hub de conexão, agenda e cuidado pastoral • 13–15 e 16–18 anos</p>
-          </div>
+  <!-- HEADER -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-4">
+      <button onclick="mostrarArea('publica')" class="flex items-center gap-3 text-left">
+        <img src="./logo.png" alt="Ministério You | Igreja Batista Geração" class="h-10 w-auto object-contain" />
+        <div class="hidden sm:block leading-tight">
+          <div class="font-bold text-navy text-sm">Ministério You</div>
+          <div class="text-xs text-slate-500">Igreja Batista Geração</div>
         </div>
+      </button>
 
-        <!-- Navegação Principal (Pública vs. Restrita) -->
-        <nav class="flex items-center bg-brand-navy/90 p-1 rounded-xl border border-white/10 w-full md:w-auto">
-          <button id="nav-public" onclick="switchMainTab('public')" class="tab-active flex-1 md:flex-none px-4 py-2 rounded-lg text-sm font-semibold transition-all flex items-center justify-center gap-2">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
-            Área dos Jovens
-          </button>
-          <button id="nav-leader" onclick="switchMainTab('leader')" class="flex-1 md:flex-none px-4 py-2 rounded-lg text-sm font-semibold text-slate-200 hover:text-white transition-all flex items-center justify-center gap-2">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
-            Área dos Líderes
-          </button>
-        </nav>
-
+      <div class="flex items-center gap-2">
+        <button id="btn-nav-publica" onclick="mostrarArea('publica')"
+          class="px-3 py-1.5 rounded-lg text-sm font-medium text-navy bg-slate-100 hover:bg-slate-200 transition">
+          Área dos Jovens
+        </button>
+        <button id="btn-nav-lider" onclick="mostrarArea('lider')"
+          class="px-3 py-1.5 rounded-lg text-sm font-medium bg-navy text-white hover:bg-navy-light transition">
+          Área dos Líderes
+        </button>
       </div>
     </div>
   </header>
 
-  <!-- =========================================================
-       CONTEÚDO PRINCIPAL
-       ========================================================= -->
-  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+  <!-- CONTEÚDO PRINCIPAL -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-6">
 
-    <!-- =======================================================
-         1. ÁREA PÚBLICA (Acessível sem login)
-         ======================================================= -->
-    <section id="section-public" class="space-y-8 animate-fade-in-up">
-
-      <!-- Banner de Boas-Vindas -->
-      <div class="bg-gradient-to-br from-brand-dark via-brand-navy to-brand-slate text-white rounded-2xl p-6 sm:p-8 shadow-md relative overflow-hidden">
-        <div class="absolute -right-10 -top-10 w-48 h-48 rounded-full bg-blue-500/10 blur-2xl pointer-events-none"></div>
-        <div class="relative z-10 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-          <div class="space-y-2 max-w-2xl">
-            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 text-blue-200 text-xs font-medium">
-              <span class="w-2 h-2 rounded-full bg-brand-whatsapp"></span> Bem-vindo ao nosso Hub
-            </span>
-            <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Tudo o que rola no Ministério You em um só lugar.</h2>
-            <p class="text-slate-300 text-sm sm:text-base">Salve os próximos encontros no seu calendário, confira os avisos da semana, celebre os aniversariantes e envie pedidos de oração para a liderança.</p>
-          </div>
-          <button onclick="openPrayerModal()" class="shrink-0 bg-white text-brand-dark hover:bg-blue-50 font-semibold px-5 py-3 rounded-xl shadow transition flex items-center justify-center gap-2 text-sm">
-            <svg class="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
-            Enviar Pedido de Oração
-          </button>
+    <!-- ==================== ÁREA PÚBLICA ==================== -->
+    <section id="area-publica" class="space-y-8">
+      <!-- Banner -->
+      <div class="bg-navy text-white rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div>
+          <h1 class="text-2xl sm:text-3xl font-bold">Bem-vindo ao Ministério You</h1>
+          <p class="text-slate-200 mt-1 text-sm sm:text-base">
+            Agenda, avisos e comunhão para adolescentes de 13–15 e 16–18 anos.
+          </p>
         </div>
+        <button onclick="abrirModalOracao()"
+          class="bg-white text-navy font-semibold px-4 py-2.5 rounded-xl text-sm hover:bg-slate-100 transition shrink-0">
+          🙏 Enviar Pedido de Oração
+        </button>
       </div>
 
-      <!-- Grade: Agenda + Sidebar (Avisos & Aniversariantes) -->
-      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
-        
-        <!-- Coluna Principal: Agenda de Eventos (2/3) -->
-        <div class="lg:col-span-2 space-y-5">
-          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-            <div>
-              <h3 class="text-xl font-bold text-brand-dark">Agenda de Eventos</h3>
-              <p class="text-sm text-slate-500">Adicione diretamente ao Google Agenda ou Apple/Outlook (.ics)</p>
-            </div>
-            <!-- Filtro por Faixa Etária -->
-            <div class="flex items-center gap-1.5 bg-white p-1 rounded-xl border border-slate-200 shadow-sm self-start sm:self-auto">
-              <button onclick="filterPublicEvents('Todos')" data-event-filter="Todos" class="event-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-brand-dark text-white transition">Todos</button>
-              <button onclick="filterPublicEvents('13-15')" data-event-filter="13-15" class="event-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 transition">13–15 anos</button>
-              <button onclick="filterPublicEvents('16-18')" data-event-filter="16-18" class="event-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 transition">16–18 anos</button>
+      <!-- Grid: Agenda + Avisos -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- AGENDA -->
+        <div class="lg:col-span-2 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 class="text-xl font-bold text-navy">Agenda de Eventos</h2>
+            <div class="flex gap-1.5 text-xs font-medium">
+              <button onclick="filtrarEventos('Todos')" class="filtro-ev px-3 py-1.5 rounded-full bg-navy text-white" data-faixa="Todos">Todos</button>
+              <button onclick="filtrarEventos('13-15')" class="filtro-ev px-3 py-1.5 rounded-full bg-white border border-slate-200 text-slate-600" data-faixa="13-15">13–15</button>
+              <button onclick="filtrarEventos('16-18')" class="filtro-ev px-3 py-1.5 rounded-full bg-white border border-slate-200 text-slate-600" data-faixa="16-18">16–18</button>
             </div>
           </div>
-
-          <div id="public-events-list" class="space-y-4">
-            <!-- Renderizado via JS -->
+          <div id="lista-eventos-publica" class="space-y-3">
+            <div class="bg-white border border-slate-200 rounded-2xl p-6 text-center text-slate-500 text-sm">
+              Carregando agenda...
+            </div>
           </div>
         </div>
 
-        <!-- Coluna Lateral: Avisos e Aniversariantes (1/3) -->
-        <div class="space-y-8">
-          
-          <!-- Avisos Importantes -->
-          <div class="space-y-4">
-            <div class="flex items-center justify-between">
-              <h3 class="text-xl font-bold text-brand-dark flex items-center gap-2">
-                <svg class="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z"/></svg>
-                Avisos Importantes
-              </h3>
-            </div>
-            <div id="public-notices-list" class="space-y-3">
-              <!-- Renderizado via JS -->
+        <!-- AVISOS -->
+        <div class="space-y-4">
+          <h2 class="text-xl font-bold text-navy">Avisos Importantes</h2>
+          <div id="lista-avisos-publica" class="space-y-3">
+            <div class="bg-white border border-slate-200 rounded-2xl p-6 text-center text-slate-500 text-sm">
+              Carregando avisos...
             </div>
           </div>
-
-          <!-- Aniversariantes do Mês -->
-          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-4">
-            <div class="flex items-center justify-between">
-              <div>
-                <h3 class="text-lg font-bold text-brand-dark flex items-center gap-2">
-                  <span>🎂</span> Aniversariantes do Mês
-                </h3>
-                <p id="current-month-label" class="text-xs text-slate-500 capitalize"></p>
-              </div>
-              <span id="birthdays-count-badge" class="text-xs font-bold bg-blue-50 text-blue-700 px-2.5 py-1 rounded-full">0</span>
-            </div>
-            <div id="public-birthdays-list" class="space-y-3">
-              <!-- Renderizado via JS -->
-            </div>
-          </div>
-
         </div>
       </div>
     </section>
 
-    <!-- =======================================================
-         2. ÁREA DOS LÍDERES (Acesso Restrito)
-         ======================================================= -->
-    <section id="section-leader" class="hidden animate-fade-in-up">
+    <!-- ==================== ÁREA DOS LÍDERES ==================== -->
+    <section id="area-lider" class="hidden">
 
-      <!-- 2A. Tela de Login -->
-      <div id="leader-login-view" class="max-w-md mx-auto my-8 sm:my-12 bg-white rounded-2xl border border-slate-200 shadow-lg p-6 sm:p-8 space-y-6">
-        <div class="text-center space-y-3">
-          <!-- Logo vetorial em SVG na tela de login -->
-          <div class="inline-flex items-center justify-center bg-slate-50 border border-slate-200 px-5 py-3 rounded-2xl mx-auto">
-            <svg class="h-12 w-auto" viewBox="0 0 230 90" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logo You Igreja Batista Geração">
-              <path d="M12 31H24.5L32.5 50.5L40.5 31H52.5L37.5 64.5C34.8 70.5 31.2 73 24.8 73C22.2 73 19.6 72.5 17.5 71.7L19.8 63.2C21.2 63.7 22.4 64 23.8 64C26.1 64 27.5 62.8 28.4 60.4L12 31Z" fill="#141D38"/>
-              <circle cx="71" cy="46.5" r="16.5" fill="#141D38"/>
-              <g stroke="#FFFFFF" stroke-width="1.65" stroke-linecap="round" fill="none">
-                <path d="M62.5 44C63 39.5 66.6 36.2 71 36.2C75.4 36.2 79 39.5 79.5 44"/>
-                <path d="M64.2 50.5C63.8 48.2 64.1 45.2 65.2 43C66.3 40.8 68.5 39.4 71 39.4C73.5 39.4 75.7 40.8 76.8 43C77.9 45.2 78.2 48.2 77.8 50.5"/>
-                <path d="M67.2 53.6C66.5 50.5 66.6 46.8 67.5 44.6C68.2 43 69.5 42.3 71 42.3C72.5 42.3 73.8 43 74.5 44.6C75.4 46.8 75.5 50.5 74.8 53.6"/>
-                <path d="M70.8 55.2C70.4 52.5 70.5 49.2 71 45.8"/>
-                <path d="M72.9 54.4C73.3 51.4 73.2 48.5 72.7 46.2"/>
-                <path d="M69 54.8C68.6 51.8 68.7 48.8 69.2 46.4"/>
-              </g>
-              <path d="M91.5 31H103V48.8C103 52.3 104.8 54.2 108 54.2C111.2 54.2 113.2 52.3 113.2 48.6V31H124.7V62H113.9V57.8C111.9 60.8 108.5 62.7 104.1 62.7C96.2 62.7 91.5 57.5 91.5 49.2V31Z" fill="#141D38"/>
-              <line x1="143" y1="14" x2="143" y2="76" stroke="#141D38" stroke-width="2.2" stroke-linecap="round"/>
-              <g stroke="#141D38" stroke-width="5.2" stroke-linecap="square" stroke-linejoin="miter" fill="none">
-                <path d="M161 36L185 13L209 36"/>
-                <path d="M161 52L185 29L209 52"/>
-                <path d="M161 68L185 45L209 68L196 80"/>
-                <path d="M174 58L186 70L198 58"/>
-              </g>
-            </svg>
-          </div>
-          <h2 class="text-2xl font-bold text-brand-dark">Área dos Líderes</h2>
-          <p class="text-sm text-slate-500">Acesse o cadastro dos adolescentes, acompanhamento pastoral e gestão da agenda.</p>
+      <!-- TELA DE LOGIN -->
+      <div id="tela-login" class="max-w-md mx-auto bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-sm mt-6">
+        <div class="flex flex-col items-center text-center mb-6">
+          <img src="./logo.png" alt="Ministério You | Igreja Batista Geração" class="h-14 w-auto object-contain mb-4" />
+          <h2 class="text-2xl font-bold text-navy">Área dos Líderes</h2>
+          <p class="text-sm text-slate-500 mt-1">
+            Acesse o cadastro dos adolescentes, acompanhamento pastoral e gestão da agenda.
+          </p>
         </div>
 
-        <form id="login-form" onsubmit="handleLogin(event)" class="space-y-4">
+        <form id="form-login" class="space-y-4">
           <div>
-            <label for="login-email" class="block text-xs font-semibold text-slate-700 mb-1">E-mail</label>
-            <input id="login-email" type="email" required value="lider@ministerioyou.com" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-brand-navy focus:border-transparent" placeholder="lider@ministerioyou.com" />
+            <label class="block text-sm font-medium text-slate-700 mb-1">E-mail</label>
+            <input id="login-email" type="email" required placeholder="seu@email.com"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-navy" />
           </div>
           <div>
-            <label for="login-password" class="block text-xs font-semibold text-slate-700 mb-1">Senha</label>
-            <input id="login-password" type="password" required value="you123" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-brand-navy focus:border-transparent" placeholder="••••••" />
+            <label class="block text-sm font-medium text-slate-700 mb-1">Senha</label>
+            <input id="login-senha" type="password" required placeholder="••••••••"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-navy" />
           </div>
-          <p id="login-error" class="hidden text-xs font-medium text-red-600 bg-red-50 px-3 py-2 rounded-lg"></p>
-          <button type="submit" class="w-full bg-brand-dark hover:bg-brand-navy text-white font-semibold py-2.5 rounded-xl shadow transition">
+          <div id="login-erro" class="hidden bg-red-50 text-red-700 text-sm px-3.5 py-2.5 rounded-xl border border-red-200"></div>
+          <button id="btn-login-submit" type="submit"
+            class="w-full bg-navy text-white font-semibold py-2.5 rounded-xl hover:bg-navy-light transition">
             Entrar no Painel
           </button>
         </form>
-
-        <!-- Credenciais de demonstração -->
-        <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-xs text-slate-600 space-y-1">
-          <p class="font-semibold text-slate-800">🔑 Credenciais de demonstração:</p>
-          <p>E-mail: <code class="bg-white px-1.5 py-0.5 rounded border border-slate-200">lider@ministerioyou.com</code></p>
-          <p>Senha: <code class="bg-white px-1.5 py-0.5 rounded border border-slate-200">you123</code></p>
-          <p class="text-[11px] text-slate-400 pt-1">Estruturado com <code>dbService</code> pronto para plugar Firebase Auth &amp; Firestore na Vercel.</p>
-        </div>
       </div>
 
-      <!-- 2B. Painel Restrito dos Líderes (Após Login) -->
-      <div id="leader-dashboard-view" class="hidden space-y-6">
-        
-        <!-- Topo do Painel + Sair -->
-        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm">
+      <!-- PAINEL LOGADO -->
+      <div id="painel-lider" class="hidden space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 bg-white border border-slate-200 rounded-2xl p-4">
           <div>
-            <h2 class="text-xl font-bold text-brand-dark">Painel de Cuidado e Gestão</h2>
-            <p class="text-xs sm:text-sm text-slate-500">Conectado como <span class="font-semibold text-brand-navy">lider@ministerioyou.com</span></p>
+            <h2 class="text-lg font-bold text-navy">Painel de Liderança</h2>
+            <p id="lider-email-ativo" class="text-xs text-slate-500"></p>
           </div>
-          <button onclick="handleLogout()" class="self-start sm:self-auto px-4 py-2 rounded-xl border border-slate-300 text-slate-700 hover:bg-slate-100 text-sm font-semibold transition flex items-center gap-2">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
+          <button onclick="fazerLogout()"
+            class="px-3.5 py-2 rounded-xl border border-slate-300 text-sm font-medium text-slate-700 hover:bg-slate-100 transition">
             Sair
           </button>
         </div>
 
-        <!-- Sub-abas do Painel -->
-        <div class="border-b border-slate-200 overflow-x-auto">
-          <div class="flex items-center gap-6 min-w-max">
-            <button onclick="switchLeaderSubtab('overview')" data-subtab="overview" class="leader-subtab-btn subtab-active pb-3 text-sm transition whitespace-nowrap">
-              Dashboard de Cuidado
-            </button>
-            <button onclick="switchLeaderSubtab('youth')" data-subtab="youth" class="leader-subtab-btn pb-3 text-sm text-slate-500 hover:text-brand-dark transition whitespace-nowrap">
-              Cadastro de Jovens
-            </button>
-            <button onclick="switchLeaderSubtab('events')" data-subtab="events" class="leader-subtab-btn pb-3 text-sm text-slate-500 hover:text-brand-dark transition whitespace-nowrap">
-              Eventos &amp; Avisos
-            </button>
-            <button onclick="switchLeaderSubtab('prayers')" data-subtab="prayers" class="leader-subtab-btn pb-3 text-sm text-slate-500 hover:text-brand-dark transition whitespace-nowrap flex items-center gap-1.5">
-              Pedidos de Oração
-              <span id="prayer-pending-badge" class="hidden text-[10px] font-bold bg-amber-100 text-amber-800 px-1.5 py-0.5 rounded-full">0</span>
-            </button>
+        <!-- ABAS DO PAINEL -->
+        <div class="flex flex-wrap gap-2 border-b border-slate-200 pb-3">
+          <button onclick="mostrarAbaLider('dashboard')" class="aba-lider px-4 py-2 rounded-xl text-sm font-semibold bg-navy text-white" data-aba="dashboard">Dashboard</button>
+          <button onclick="mostrarAbaLider('jovens')" class="aba-lider px-4 py-2 rounded-xl text-sm font-semibold bg-white border border-slate-200 text-slate-600" data-aba="jovens">Jovens</button>
+          <button onclick="mostrarAbaLider('agenda')" class="aba-lider px-4 py-2 rounded-xl text-sm font-semibold bg-white border border-slate-200 text-slate-600" data-aba="agenda">Eventos & Avisos</button>
+          <button onclick="mostrarAbaLider('oracao')" class="aba-lider px-4 py-2 rounded-xl text-sm font-semibold bg-white border border-slate-200 text-slate-600" data-aba="oracao">Pedidos de Oração</button>
+        </div>
+
+        <!-- ABA: DASHBOARD -->
+        <div id="aba-dashboard" class="space-y-6">
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="bg-white border border-slate-200 rounded-2xl p-4">
+              <div class="text-xs text-slate-500">Total de Jovens</div>
+              <div id="stat-jovens" class="text-2xl font-bold text-navy mt-1">0</div>
+            </div>
+            <div class="bg-white border border-slate-200 rounded-2xl p-4">
+              <div class="text-xs text-slate-500">Marcados como Sumidos</div>
+              <div id="stat-sumidos" class="text-2xl font-bold text-amber-600 mt-1">0</div>
+            </div>
+            <div class="bg-white border border-slate-200 rounded-2xl p-4">
+              <div class="text-xs text-slate-500">Eventos Publicados</div>
+              <div id="stat-eventos" class="text-2xl font-bold text-navy mt-1">0</div>
+            </div>
+            <div class="bg-white border border-slate-200 rounded-2xl p-4">
+              <div class="text-xs text-slate-500">Orações Pendentes</div>
+              <div id="stat-oracoes" class="text-2xl font-bold text-indigo-600 mt-1">0</div>
+            </div>
+          </div>
+
+          <div class="bg-white border border-slate-200 rounded-2xl p-5">
+            <h3 class="font-bold text-navy mb-3">Atenção Pastoral (Sumidos)</h3>
+            <div id="lista-sumidos-dash" class="space-y-2 text-sm text-slate-500">Nenhum jovem marcado como sumido.</div>
           </div>
         </div>
 
-        <!-- SUB-ABA 1: Dashboard de Cuidado -->
-        <div id="subtab-overview" class="space-y-6">
-          <div id="dashboard-stats-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            <!-- Renderizado via JS -->
-          </div>
-
-          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            <!-- Alerta de Jovens Sumidos -->
-            <div class="bg-white rounded-2xl border border-amber-200 shadow-sm p-5 space-y-4">
-              <div class="flex items-center justify-between">
-                <h3 class="font-bold text-brand-dark flex items-center gap-2">
-                  <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
-                  Precisam de Contato (Sumidos)
-                </h3>
-                <button onclick="switchLeaderSubtab('youth'); setYouthFilter('Sumidos')" class="text-xs font-semibold text-blue-600 hover:underline">Ver todos</button>
-              </div>
-              <div id="dashboard-missing-list" class="space-y-3">
-                <!-- Renderizado via JS -->
-              </div>
+        <!-- ABA: JOVENS -->
+        <div id="aba-jovens" class="hidden space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap gap-1.5 text-xs font-medium">
+              <button onclick="filtrarJovens('Todos')" class="filtro-jv px-3 py-1.5 rounded-full bg-navy text-white" data-filtro="Todos">Todos</button>
+              <button onclick="filtrarJovens('13-15')" class="filtro-jv px-3 py-1.5 rounded-full bg-white border border-slate-200 text-slate-600" data-filtro="13-15">13–15</button>
+              <button onclick="filtrarJovens('16-18')" class="filtro-jv px-3 py-1.5 rounded-full bg-white border border-slate-200 text-slate-600" data-filtro="16-18">16–18</button>
+              <button onclick="filtrarJovens('Sumidos')" class="filtro-jv px-3 py-1.5 rounded-full bg-white border border-slate-200 text-slate-600" data-filtro="Sumidos">Sumidos</button>
             </div>
-
-            <!-- Últimos Pedidos de Oração -->
-            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-4">
-              <div class="flex items-center justify-between">
-                <h3 class="font-bold text-brand-dark flex items-center gap-2">
-                  <span class="w-2.5 h-2.5 rounded-full bg-blue-500"></span>
-                  Pedidos de Oração Recentes
-                </h3>
-                <button onclick="switchLeaderSubtab('prayers')" class="text-xs font-semibold text-blue-600 hover:underline">Gerenciar</button>
-              </div>
-              <div id="dashboard-prayers-list" class="space-y-3">
-                <!-- Renderizado via JS -->
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- SUB-ABA 2: Cadastro de Jovens -->
-        <div id="subtab-youth" class="hidden space-y-5">
-          <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
-            <!-- Busca + Filtros -->
-            <div class="flex flex-col sm:flex-row gap-3 flex-1">
-              <div class="relative flex-1 max-w-md">
-                <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
-                <input id="youth-search" oninput="renderYouthList()" type="text" placeholder="Buscar por nome do jovem ou responsável..." class="w-full pl-10 pr-4 py-2 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-brand-navy" />
-              </div>
-              <div class="flex items-center gap-1.5 bg-white p-1 rounded-xl border border-slate-200 self-start">
-                <button onclick="setYouthFilter('Todos')" data-youth-filter="Todos" class="youth-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-brand-dark text-white transition">Todos</button>
-                <button onclick="setYouthFilter('13-15')" data-youth-filter="13-15" class="youth-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 transition">13–15</button>
-                <button onclick="setYouthFilter('16-18')" data-youth-filter="16-18" class="youth-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 transition">16–18</button>
-                <button onclick="setYouthFilter('Sumidos')" data-youth-filter="Sumidos" class="youth-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-amber-700 hover:bg-amber-50 transition">Somente Sumidos</button>
-              </div>
-            </div>
-            <!-- Botão Novo Jovem -->
-            <button onclick="openYouthModal()" class="shrink-0 bg-brand-dark hover:bg-brand-navy text-white font-semibold px-4 py-2.5 rounded-xl shadow text-sm flex items-center justify-center gap-2 transition">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
-              Cadastrar Jovem
+            <button onclick="abrirModalJovem()"
+              class="bg-navy text-white text-sm font-semibold px-4 py-2 rounded-xl hover:bg-navy-light transition">
+              + Novo Jovem
             </button>
           </div>
-
-          <div id="youth-cards-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
-            <!-- Renderizado via JS -->
-          </div>
+          <div id="lista-jovens" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
         </div>
 
-        <!-- SUB-ABA 3: Gerenciar Eventos & Avisos -->
-        <div id="subtab-events" class="hidden grid grid-cols-1 lg:grid-cols-2 gap-6">
-          
-          <!-- Criar Evento -->
-          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-5">
-            <h3 class="text-lg font-bold text-brand-dark">Criar Novo Evento na Agenda</h3>
-            <form id="event-form" onsubmit="handleCreateEvent(event)" class="space-y-3">
-              <div>
-                <label class="block text-xs font-semibold text-slate-700 mb-1">Título do Evento *</label>
-                <input id="event-title" required type="text" placeholder="Ex: Noite de Pizza & Louvor" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-brand-navy outline-none" />
+        <!-- ABA: EVENTOS & AVISOS -->
+        <div id="aba-agenda" class="hidden grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <!-- Form Evento -->
+          <div class="bg-white border border-slate-200 rounded-2xl p-5 space-y-4">
+            <h3 class="font-bold text-navy">Novo Evento</h3>
+            <form id="form-evento" class="space-y-3">
+              <input id="ev-titulo" type="text" required placeholder="Título do evento" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+              <div class="grid grid-cols-2 gap-2">
+                <input id="ev-data" type="date" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+                <input id="ev-hora" type="time" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
               </div>
-              <div class="grid grid-cols-2 gap-3">
-                <div>
-                  <label class="block text-xs font-semibold text-slate-700 mb-1">Data *</label>
-                  <input id="event-date" required type="date" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-brand-navy outline-none" />
-                </div>
-                <div>
-                  <label class="block text-xs font-semibold text-slate-700 mb-1">Horário *</label>
-                  <input id="event-time" required type="time" value="19:30" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-brand-navy outline-none" />
-                </div>
+              <div class="grid grid-cols-2 gap-2">
+                <input id="ev-local" type="text" required placeholder="Local" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+                <select id="ev-faixa" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
+                  <option value="Todos">Todos (13–18)</option>
+                  <option value="13-15">13–15 anos</option>
+                  <option value="16-18">16–18 anos</option>
+                </select>
               </div>
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div>
-                  <label class="block text-xs font-semibold text-slate-700 mb-1">Faixa Etária</label>
-                  <select id="event-group" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-brand-navy outline-none bg-white">
-                    <option value="Todos">Todos (13–18 anos)</option>
-                    <option value="13-15">Somente 13–15 anos</option>
-                    <option value="16-18">Somente 16–18 anos</option>
-                  </select>
-                </div>
-                <div>
-                  <label class="block text-xs font-semibold text-slate-700 mb-1">Local</label>
-                  <input id="event-location" type="text" placeholder="Igreja Batista Geração" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-brand-navy outline-none" />
-                </div>
-              </div>
-              <div>
-                <label class="block text-xs font-semibold text-slate-700 mb-1">Descrição</label>
-                <textarea id="event-desc" rows="2" placeholder="Detalhes importantes, o que levar..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-brand-navy outline-none"></textarea>
-              </div>
-              <button type="submit" class="w-full bg-brand-dark hover:bg-brand-navy text-white font-semibold py-2.5 rounded-xl text-sm shadow transition">
-                Publicar Evento
-              </button>
+              <textarea id="ev-desc" rows="2" placeholder="Descrição (opcional)" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"></textarea>
+              <button type="submit" class="w-full bg-navy text-white text-sm font-semibold py-2.5 rounded-xl hover:bg-navy-light transition">Publicar Evento</button>
             </form>
-
-            <hr class="border-slate-200" />
-            <div class="space-y-2.5">
-              <h4 class="text-sm font-bold text-slate-700">Eventos Publicados</h4>
-              <div id="leader-events-list" class="space-y-2.5 max-h-80 overflow-y-auto pr-1">
-                <!-- Renderizado via JS -->
-              </div>
-            </div>
+            <div id="lista-eventos-admin" class="space-y-2 pt-2 border-t border-slate-100"></div>
           </div>
 
-          <!-- Criar Aviso -->
-          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-5">
-            <h3 class="text-lg font-bold text-brand-dark">Criar Aviso Importante</h3>
-            <form id="notice-form" onsubmit="handleCreateNotice(event)" class="space-y-3">
-              <div>
-                <label class="block text-xs font-semibold text-slate-700 mb-1">Título do Aviso *</label>
-                <input id="notice-title" required type="text" placeholder="Ex: Inscrições do Acampamento" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-brand-navy outline-none" />
-              </div>
-              <div>
-                <label class="block text-xs font-semibold text-slate-700 mb-1">Mensagem *</label>
-                <textarea id="notice-body" required rows="3" placeholder="Escreva o aviso de forma clara para os jovens e pais..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-brand-navy outline-none"></textarea>
-              </div>
-              <label class="flex items-center gap-2 text-xs text-slate-700 cursor-pointer">
-                <input id="notice-highlight" type="checkbox" class="rounded border-slate-300 text-brand-dark focus:ring-brand-navy" />
-                Destacar como aviso urgente no topo
-              </label>
-              <button type="submit" class="w-full bg-brand-dark hover:bg-brand-navy text-white font-semibold py-2.5 rounded-xl text-sm shadow transition">
-                Publicar Aviso
-              </button>
+          <!-- Form Aviso -->
+          <div class="bg-white border border-slate-200 rounded-2xl p-5 space-y-4">
+            <h3 class="font-bold text-navy">Novo Aviso</h3>
+            <form id="form-aviso" class="space-y-3">
+              <input id="av-titulo" type="text" required placeholder="Título do aviso" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+              <select id="av-faixa" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
+                <option value="Todos">Todos (13–18)</option>
+                <option value="13-15">13–15 anos</option>
+                <option value="16-18">16–18 anos</option>
+              </select>
+              <textarea id="av-mensagem" rows="3" required placeholder="Texto do aviso..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"></textarea>
+              <button type="submit" class="w-full bg-navy text-white text-sm font-semibold py-2.5 rounded-xl hover:bg-navy-light transition">Publicar Aviso</button>
             </form>
-
-            <hr class="border-slate-200" />
-            <div class="space-y-2.5">
-              <h4 class="text-sm font-bold text-slate-700">Avisos Ativos</h4>
-              <div id="leader-notices-list" class="space-y-2.5 max-h-80 overflow-y-auto pr-1">
-                <!-- Renderizado via JS -->
-              </div>
-            </div>
+            <div id="lista-avisos-admin" class="space-y-2 pt-2 border-t border-slate-100"></div>
           </div>
-
         </div>
 
-        <!-- SUB-ABA 4: Pedidos de Oração -->
-        <div id="subtab-prayers" class="hidden space-y-4">
-          <div class="flex items-center justify-between">
-            <div>
-              <h3 class="text-lg font-bold text-brand-dark">Pedidos de Oração Recebidos</h3>
-              <p class="text-xs text-slate-500">Enviados pelos adolescentes pela área pública (visíveis apenas para a liderança).</p>
-            </div>
-          </div>
-          <div id="leader-prayers-list" class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <!-- Renderizado via JS -->
-          </div>
+        <!-- ABA: PEDIDOS DE ORAÇÃO -->
+        <div id="aba-oracao" class="hidden space-y-3">
+          <div id="lista-oracoes-admin" class="space-y-3"></div>
         </div>
 
       </div>
     </section>
-
   </main>
 
-  <!-- Rodapé -->
-  <footer class="bg-white border-t border-slate-200 mt-auto">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
-      <p><strong class="text-brand-dark">Ministério You | Igreja Batista Geração</strong> — Cuidando da próxima geração.</p>
-      <p>Dados salvos localmente (modo demo) • Pronto para Firebase &amp; Vercel</p>
-    </div>
-  </footer>
-
-  <!-- =========================================================
-       MODAL: Cadastrar / Editar Jovem
-       ========================================================= -->
-  <div id="youth-modal" class="hidden fixed inset-0 z-50 bg-brand-dark/60 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
-    <div class="bg-white rounded-2xl shadow-2xl w-full max-w-2xl my-8 overflow-hidden animate-fade-in-up">
-      <div class="bg-brand-dark text-white px-6 py-4 flex items-center justify-between">
-        <h3 id="youth-modal-title" class="font-bold text-lg">Cadastrar Jovem</h3>
-        <button onclick="closeYouthModal()" class="text-slate-300 hover:text-white p-1">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
-        </button>
+  <!-- MODAL JOVEM -->
+  <div id="modal-jovem" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-6 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between mb-4">
+        <h3 id="modal-jovem-titulo" class="text-lg font-bold text-navy">Novo Jovem</h3>
+        <button onclick="fecharModalJovem()" class="text-slate-400 hover:text-slate-600 text-xl">&times;</button>
       </div>
-      <form id="youth-form" onsubmit="handleSaveYouth(event)" class="p-6 space-y-4 max-h-[80vh] overflow-y-auto">
-        <input id="youth-id" type="hidden" />
-
-        <!-- Preview de Foto + Upload/URL -->
-        <div class="flex flex-col sm:flex-row items-center gap-4 bg-slate-50 p-4 rounded-xl border border-slate-200">
-          <div id="youth-photo-preview" class="w-16 h-16 rounded-full bg-brand-navy text-white flex items-center justify-center font-bold text-xl overflow-hidden shrink-0">
-            ?
-          </div>
-          <div class="flex-1 w-full space-y-2">
-            <label class="block text-xs font-semibold text-slate-700">Foto do Jovem (URL ou Upload)</label>
-            <div class="flex flex-col sm:flex-row gap-2">
-              <input id="youth-photo-url" type="url" oninput="updatePhotoPreviewFromUrl()" placeholder="https://... (opcional)" class="flex-1 px-3 py-1.5 rounded-lg border border-slate-300 text-xs outline-none focus:ring-2 focus:ring-brand-navy" />
-              <label class="cursor-pointer bg-white hover:bg-slate-100 border border-slate-300 text-slate-700 text-xs font-semibold px-3 py-1.5 rounded-lg text-center shrink-0">
-                Enviar foto
-                <input id="youth-photo-file" type="file" accept="image/*" onchange="handlePhotoUpload(event)" class="hidden" />
-              </label>
-            </div>
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div class="sm:col-span-2">
-            <label class="block text-xs font-semibold text-slate-700 mb-1">Nome Completo *</label>
-            <input id="youth-name" required type="text" placeholder="Ex: Lucas Gabriel Mendes" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-brand-navy outline-none" />
+      <form id="form-jovem" class="space-y-3">
+        <input id="jv-id" type="hidden" />
+        <input id="jv-nome" type="text" required placeholder="Nome completo" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="text-xs text-slate-500">Nascimento</label>
+            <input id="jv-nasc" type="date" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
           </div>
           <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">Faixa Etária *</label>
-            <select id="youth-group" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white focus:ring-2 focus:ring-brand-navy outline-none">
+            <label class="text-xs text-slate-500">Faixa</label>
+            <select id="jv-faixa" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
               <option value="13-15">13–15 anos</option>
               <option value="16-18">16–18 anos</option>
             </select>
           </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">Data de Nascimento *</label>
-            <input id="youth-birthdate" required type="date" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-brand-navy outline-none" />
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">WhatsApp / Telefone do Jovem *</label>
-            <input id="youth-phone" required type="tel" placeholder="(11) 99999-9999" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-brand-navy outline-none" />
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">Nome do Pai / Responsável *</label>
-            <input id="youth-parent-name" required type="text" placeholder="Ex: Carlos Mendes" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-brand-navy outline-none" />
-          </div>
-          <div class="sm:col-span-2">
-            <label class="block text-xs font-semibold text-slate-700 mb-1">WhatsApp do Pai / Responsável *</label>
-            <input id="youth-parent-phone" required type="tel" placeholder="(11) 98888-8888" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-brand-navy outline-none" />
-          </div>
         </div>
-
-        <!-- Toggle: Deu uma sumida -->
-        <label class="flex items-center justify-between bg-amber-50 border border-amber-200 rounded-xl p-3.5 cursor-pointer">
-          <div>
-            <span class="block text-sm font-semibold text-amber-900">Deu uma sumida (precisa de contato)</span>
-            <span class="block text-xs text-amber-700">Destaca este jovem no Dashboard para acompanhamento pastoral.</span>
-          </div>
-          <input id="youth-missing" type="checkbox" class="w-5 h-5 rounded border-amber-400 text-amber-600 focus:ring-amber-500" />
+        <input id="jv-whatsapp" type="text" placeholder="WhatsApp do jovem (DDD + número)" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+        <div class="grid grid-cols-2 gap-2">
+          <input id="jv-nome-pai" type="text" placeholder="Nome do pai/mãe" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+          <input id="jv-whatsapp-pai" type="text" placeholder="WhatsApp do responsável" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+        </div>
+        <input id="jv-foto" type="url" placeholder="URL da foto (opcional)" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+        <textarea id="jv-notas" rows="2" placeholder="Notas de acompanhamento (privado)" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"></textarea>
+        <label class="flex items-center gap-2 text-sm text-slate-700">
+          <input id="jv-sumido" type="checkbox" class="rounded border-slate-300" />
+          Marcar como "deu uma sumida"
         </label>
-
-        <div>
-          <label class="block text-xs font-semibold text-slate-700 mb-1">Notas de Cuidado Pastoral (privado)</label>
-          <textarea id="youth-notes" rows="3" placeholder="Histórico rápido, motivos de oração, semana de provas, observações..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-brand-navy outline-none"></textarea>
-        </div>
-
-        <div class="flex items-center justify-end gap-2 pt-2">
-          <button type="button" onclick="closeYouthModal()" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 hover:bg-slate-100 text-sm font-semibold transition">Cancelar</button>
-          <button type="submit" class="px-5 py-2 rounded-xl bg-brand-dark hover:bg-brand-navy text-white text-sm font-semibold shadow transition">Salvar Cadastro</button>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="fecharModalJovem()" class="px-4 py-2 rounded-xl border border-slate-300 text-sm">Cancelar</button>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-navy text-white text-sm font-semibold hover:bg-navy-light">Salvar</button>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- =========================================================
-       MODAL: Enviar Pedido de Oração (Público)
-       ========================================================= -->
-  <div id="prayer-modal" class="hidden fixed inset-0 z-50 bg-brand-dark/60 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md overflow-hidden animate-fade-in-up">
-      <div class="bg-brand-dark text-white px-6 py-4 flex items-center justify-between">
-        <h3 class="font-bold text-lg">Pedido de Oração</h3>
-        <button onclick="closePrayerModal()" class="text-slate-300 hover:text-white p-1">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
-        </button>
+  <!-- MODAL ORAÇÃO -->
+  <div id="modal-oracao" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-lg font-bold text-navy">Pedido de Oração</h3>
+        <button onclick="fecharModalOracao()" class="text-slate-400 hover:text-slate-600 text-xl">&times;</button>
       </div>
-      <form onsubmit="handleSubmitPrayer(event)" class="p-6 space-y-4">
-        <p class="text-xs text-slate-600">Seu pedido é enviado de forma confidencial diretamente para a liderança do Ministério You. Você pode se identificar ou enviar anonimamente.</p>
-        <div>
-          <label class="block text-xs font-semibold text-slate-700 mb-1">Seu nome (opcional)</label>
-          <input id="prayer-name" type="text" placeholder="Deixe em branco para anônimo" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-brand-navy outline-none" />
-        </div>
-        <div>
-          <label class="block text-xs font-semibold text-slate-700 mb-1">Como podemos orar por você? *</label>
-          <textarea id="prayer-text" required rows="4" placeholder="Escreva seu pedido de oração..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-brand-navy outline-none"></textarea>
-        </div>
-        <div class="flex items-center justify-end gap-2">
-          <button type="button" onclick="closePrayerModal()" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 text-sm font-semibold">Cancelar</button>
-          <button type="submit" class="px-5 py-2 rounded-xl bg-brand-dark hover:bg-brand-navy text-white text-sm font-semibold shadow">Enviar Pedido</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- Toast de Notificação -->
-  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
-
-  <!-- =========================================================
-       JAVASCRIPT: Camada de Dados (dbService) + Lógica da App
-       ========================================================= -->
-  <script>
-    /**
-     * CAMADA DE DADOS (dbService)
-     * Atualmente salva tudo no localStorage para funcionar imediatamente.
-     * Para publicar com banco real (Firebase Firestore + Auth na Vercel),
-     * basta substituir os métodos get/save/login abaixo pelas chamadas do SDK do Firebase.
-     */
-    const STORAGE_KEY = 'ministerio_you_hub_v1';
-
-    function getCurrentYearMonth() {
-      const now = new Date();
-      const y = now.getFullYear();
-      const m = String(now.getMonth() + 1).padStart(2, '0');
-      return { y, m };
-    }
-
-    function createSeedData() {
-      const { y, m } = getCurrentYearMonth();
-      const addDays = (days) => {
-        const d = new Date();
-        d.setDate(d.getDate() + days);
-        return d.toISOString().split('T')[0];
-      };
-
-      return {
-        youth: [
-          {
-            id: 'y1',
-            name: 'Lucas Gabriel Mendes',
-            group: '13-15',
-            birthdate: `2011-${m}-28`,
-            phone: '(11) 99123-4567',
-            parentName: 'Carlos Mendes',
-            parentPhone: '(11) 98111-2233',
-            photo: '',
-            isMissing: true,
-            notes: 'Não compareceu aos últimos 2 encontros. Mandar mensagem perguntando como está a semana de provas.'
-          },
-          {
-            id: 'y2',
-            name: 'Sofia Almeida Costa',
-            group: '16-18',
-            birthdate: `2009-${m}-15`,
-            phone: '(11) 99234-5678',
-            parentName: 'Mariana Almeida',
-            parentPhone: '(11) 98222-3344',
-            photo: '',
-            isMissing: false,
-            notes: 'Super participativa no louvor. Quer começar a ajudar na recepção dos mais novos.'
-          },
-          {
-            id: 'y3',
-            name: 'Pedro Henrique Silva',
-            group: '13-15',
-            birthdate: '2012-04-10',
-            phone: '(11) 99345-6789',
-            parentName: 'Roberto Silva',
-            parentPhone: '(11) 98333-4455',
-            photo: '',
-            isMissing: false,
-            notes: 'Trouxe dois amigos no último sábado.'
-          },
-          {
-            id: 'y4',
-            name: 'Beatriz Oliveira Rocha',
-            group: '16-18',
-            birthdate: `2008-${m}-04`,
-            phone: '(11) 99456-7890',
-            parentName: 'Ana Paula Rocha',
-            parentPhone: '(11) 98444-5566',
-            photo: '',
-            isMissing: true,
-            notes: 'Estava se preparando para o vestibular e acabou se afastando. Orar e combinar um café.'
-          }
-        ],
-        events: [
-          {
-            id: 'e1',
-            title: 'Culto You — Identidade & Propósito',
-            date: addDays(4),
-            time: '19:30',
-            group: 'Todos',
-            location: 'Igreja Batista Geração (Salão Principal)',
-            description: 'Noite de louvor, palavra e comunhão com todos os adolescentes (13–18 anos). Traga um amigo!'
-          },
-          {
-            id: 'e2',
-            title: 'Noite de Jogos & Pizza (13–15)',
-            date: addDays(11),
-            time: '19:00',
-            group: '13-15',
-            location: 'Espaço Jovem — IBG',
-            description: 'Torneio de jogos de tabuleiro, ping-pong e pizza. Contribuição opcional de R$ 15.'
-          },
-          {
-            id: 'e3',
-            title: 'Café & Conversa: Futuro e Fé (16–18)',
-            date: addDays(18),
-            time: '18:30',
-            group: '16-18',
-            location: 'Salão Anexo — IBG',
-            description: 'Roda de conversa descontraída sobre escolhas profissionais, faculdade e caminhada com Cristo.'
-          }
-        ],
-        notices: [
-          {
-            id: 'n1',
-            title: 'Inscrições abertas para o Retiro You',
-            body: 'As vagas do 1º lote já estão liberadas! Fale com a liderança para garantir a sua e pegar o termo de autorização dos pais.',
-            highlight: true,
-            createdAt: new Date().toISOString()
-          },
-          {
-            id: 'n2',
-            title: 'Grupo de Oração Online',
-            body: 'Toda quarta-feira às 20h nos reunimos por 20 minutos para orar juntos pelos pedidos da semana. Participe!',
-            highlight: false,
-            createdAt: new Date().toISOString()
-          }
-        ],
-        prayers: [
-          {
-            id: 'p1',
-            name: 'Anônimo',
-            text: 'Peço oração pela saúde da minha avó e pela minha família neste fim de ano.',
-            prayed: false,
-            createdAt: new Date().toISOString()
-          },
-          {
-            id: 'p2',
-            name: 'Beatriz',
-            text: 'Orem por sabedoria e tranquilidade nas minhas provas finais.',
-            prayed: true,
-            createdAt: new Date().toISOString()
-          }
-        ]
-      };
-    }
-
-    const dbService = {
-      load() {
-        try {
-          const raw = localStorage.getItem(STORAGE_KEY);
-          if (!raw) {
-            const seed = createSeedData();
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(seed));
-            return seed;
-          }
-          return JSON.parse(raw);
-        } catch (err) {
-          console.error('Erro ao carregar dados:', err);
-          return createSeedData();
-        }
-      },
-      save(data) {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
-      },
-      isAuthenticated() {
-        return sessionStorage.getItem('ministerio_you_auth') === 'true';
-      },
-      login(email, password) {
-        if (email.trim().toLowerCase() === 'lider@ministerioyou.com' && password === 'you123') {
-          sessionStorage.setItem('ministerio_you_auth', 'true');
-          return true;
-        }
-        return false;
-      },
-      logout() {
-        sessionStorage.removeItem('ministerio_you_auth');
-      }
-    };
-
-    // Estado global da interface
-    let appData = dbService.load();
-    let publicEventFilter = 'Todos';
-    let youthFilter = 'Todos';
-    let uploadedPhotoBase64 = '';
-
-    // =========================================================
-    // UTILITÁRIOS (WhatsApp, Datas, Calendário, Toast)
-    // =========================================================
-    function showToast(message, type = 'success') {
-      const container = document.getElementById('toast-container');
-      const toast = document.createElement('div');
-      const bg = type === 'error' ? 'bg-red-600' : type === 'info' ? 'bg-brand-navy' : 'bg-emerald-600';
-      toast.className = `${bg} text-white px-4 py-3 rounded-xl shadow-lg text-sm font-medium flex items-center gap-2 pointer-events-auto animate-fade-in-up`;
-      toast.innerHTML = `<span>${type === 'error' ? '⚠️' : '✅'}</span><span>${message}</span>`;
-      container.appendChild(toast);
-      setTimeout(() => {
-        toast.style.opacity = '0';
-        toast.style.transition = 'opacity 0.25s ease';
-        setTimeout(() => toast.remove(), 250);
-      }, 3000);
-    }
-
-    function formatWhatsAppLink(phone, message) {
-      const digits = (phone || '').replace(/\D/g, '');
-      const fullNumber = digits.startsWith('55') ? digits : `55${digits}`;
-      return `https://wa.me/${fullNumber}?text=${encodeURIComponent(message)}`;
-    }
-
-    function getInitials(name) {
-      return (name || '?')
-        .split(' ')
-        .filter(Boolean)
-        .slice(0, 2)
-        .map(p => p[0].toUpperCase())
-        .join('');
-    }
-
-    function formatDateBR(isoDate) {
-      if (!isoDate) return '';
-      const [y, m, d] = isoDate.split('-');
-      return `${d}/${m}/${y}`;
-    }
-
-    function copyTextToClipboard(text) {
-      if (navigator.clipboard && window.isSecureContext) {
-        return navigator.clipboard.writeText(text);
-      }
-      const textarea = document.createElement('textarea');
-      textarea.value = text;
-      textarea.style.position = 'fixed';
-      textarea.style.left = '-9999px';
-      document.body.appendChild(textarea);
-      textarea.focus();
-      textarea.select();
-      try {
-        document.execCommand('copy');
-        textarea.remove();
-        return Promise.resolve();
-      } catch (err) {
-        textarea.remove();
-        return Promise.reject(err);
-      }
-    }
-
-    // Gera link real do Google Agenda
-    function buildGoogleCalendarUrl(ev) {
-      const startClean = `${ev.date.replace(/-/g, '')}T${(ev.time || '19:30').replace(':', '')}00`;
-      const [h, min] = (ev.time || '19:30').split(':').map(Number);
-      const endH = String((h + 2) % 24).padStart(2, '0');
-      const endClean = `${ev.date.replace(/-/g, '')}T${endH}${String(min).padStart(2, '0')}00`;
-      const details = `${ev.description || ''}\n\nMinistério You | Igreja Batista Geração (${ev.group === 'Todos' ? '13–18 anos' : ev.group + ' anos'})`;
-      const params = new URLSearchParams({
-        action: 'TEMPLATE',
-        text: ev.title,
-        dates: `${startClean}/${endClean}`,
-        details,
-        location: ev.location || 'Igreja Batista Geração'
-      });
-      return `https://calendar.google.com/calendar/render?${params.toString()}`;
-    }
-
-    // Gera e baixa arquivo .ics real (Apple Calendar / Outlook)
-    function downloadIcsEvent(eventId) {
-      const ev = appData.events.find(item => item.id === eventId);
-      if (!ev) return;
-      const startClean = `${ev.date.replace(/-/g, '')}T${(ev.time || '19:30').replace(':', '')}00`;
-      const [h, min] = (ev.time || '19:30').split(':').map(Number);
-      const endH = String((h + 2) % 24).padStart(2, '0');
-      const endClean = `${ev.date.replace(/-/g, '')}T${endH}${String(min).padStart(2, '0')}00`;
-      const icsContent = [
-        'BEGIN:VCALENDAR',
-        'VERSION:2.0',
-        'PRODID:-//Ministerio You//Igreja Batista Geracao//PT-BR',
-        'BEGIN:VEVENT',
-        `UID:${ev.id}@ministerioyou.ibg`,
-        `DTSTART:${startClean}`,
-        `DTEND:${endClean}`,
-        `SUMMARY:${ev.title}`,
-        `DESCRIPTION:${(ev.description || '').replace(/\n/g, '\\n')}`,
-        `LOCATION:${ev.location || 'Igreja Batista Geração'}`,
-        'END:VEVENT',
-        'END:VCALENDAR'
-      ].join('\r\n');
-
-      const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `${ev.title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}.ics`;
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      URL.revokeObjectURL(url);
-      showToast('Arquivo .ics baixado para seu calendário!');
-    }
-
-    // =========================================================
-    // NAVEGAÇÃO PRINCIPAL & SUB-ABAS
-    // =========================================================
-    function switchMainTab(tab) {
-      const pubSec = document.getElementById('section-public');
-      const leadSec = document.getElementById('section-leader');
-      const pubBtn = document.getElementById('nav-public');
-      const leadBtn = document.getElementById('nav-leader');
-
-      if (tab === 'public') {
-        pubSec.classList.remove('hidden');
-        leadSec.classList.add('hidden');
-        pubBtn.classList.add('tab-active');
-        pubBtn.classList.remove('text-slate-200');
-        leadBtn.classList.remove('tab-active');
-        leadBtn.classList.add('text-slate-200');
-        renderPublicArea();
-      } else {
-        pubSec.classList.add('hidden');
-        leadSec.classList.remove('hidden');
-        leadBtn.classList.add('tab-active');
-        leadBtn.classList.remove('text-slate-200');
-        pubBtn.classList.remove('tab-active');
-        pubBtn.classList.add('text-slate-200');
-        updateLeaderAuthView();
-      }
-    }
-
-    function updateLeaderAuthView() {
-      const loginView = document.getElementById('leader-login-view');
-      const dashView = document.getElementById('leader-dashboard-view');
-      if (dbService.isAuthenticated()) {
-        loginView.classList.add('hidden');
-        dashView.classList.remove('hidden');
-        renderLeaderAll();
-      } else {
-        loginView.classList.remove('hidden');
-        dashView.classList.add('hidden');
-      }
-    }
-
-    function handleLogin(e) {
-      e.preventDefault();
-      const email = document.getElementById('login-email').value;
-      const password = document.getElementById('login-password').value;
-      const errorEl = document.getElementById('login-error');
-      if (dbService.login(email, password)) {
-        errorEl.classList.add('hidden');
-        showToast('Bem-vindo ao Painel dos Líderes!');
-        updateLeaderAuthView();
-      } else {
-        errorEl.textContent = 'E-mail ou senha incorretos. Use lider@ministerioyou.com / you123';
-        errorEl.classList.remove('hidden');
-      }
-    }
-
-    function handleLogout() {
-      dbService.logout();
-      showToast('Você saiu da área restrita.', 'info');
-      updateLeaderAuthView();
-    }
-
-    function switchLeaderSubtab(subtab) {
-      const tabs = ['overview', 'youth', 'events', 'prayers'];
-      tabs.forEach(t => {
-        document.getElementById(`subtab-${t}`).classList.toggle('hidden', t !== subtab);
-      });
-      document.querySelectorAll('.leader-subtab-btn').forEach(btn => {
-        const isActive = btn.dataset.subtab === subtab;
-        btn.classList.toggle('subtab-active', isActive);
-        btn.classList.toggle('text-slate-500', !isActive);
-      });
-    }
-
-    // =========================================================
-    // RENDERIZAÇÃO: ÁREA PÚBLICA
-    // =========================================================
-    function filterPublicEvents(group) {
-      publicEventFilter = group;
-      document.querySelectorAll('.event-filter-btn').forEach(btn => {
-        const active = btn.dataset.eventFilter === group;
-        btn.className = active
-          ? 'event-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-brand-dark text-white transition'
-          : 'event-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 transition';
-      });
-      renderPublicEvents();
-    }
-
-    function renderPublicEvents() {
-      const container = document.getElementById('public-events-list');
-      const filtered = appData.events
-        .filter(ev => publicEventFilter === 'Todos' || ev.group === 'Todos' || ev.group === publicEventFilter)
-        .sort((a, b) => a.date.localeCompare(b.date));
-
-      if (!filtered.length) {
-        container.innerHTML = `<div class="bg-white border border-dashed border-slate-300 rounded-2xl p-8 text-center text-sm text-slate-500">Nenhum evento encontrado para esta faixa etária.</div>`;
-        return;
-      }
-
-      container.innerHTML = filtered.map(ev => {
-        const [y, m, d] = ev.date.split('-');
-        const monthShort = new Date(Number(y), Number(m) - 1, Number(d)).toLocaleDateString('pt-BR', { month: 'short' }).replace('.', '');
-        const groupBadge = ev.group === 'Todos'
-          ? `<span class="text-[11px] font-semibold bg-slate-100 text-slate-700 px-2.5 py-0.5 rounded-full">13–18 anos</span>`
-          : `<span class="text-[11px] font-semibold bg-blue-50 text-blue-700 px-2.5 py-0.5 rounded-full">${ev.group} anos</span>`;
-
-        return `
-          <article class="bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition p-4 sm:p-5 flex flex-col sm:flex-row gap-4">
-            <!-- Data Badge -->
-            <div class="flex sm:flex-col items-center justify-center sm:w-20 shrink-0 bg-brand-dark text-white rounded-xl p-3 gap-2 sm:gap-0">
-              <span class="text-xs uppercase tracking-wider text-blue-200 font-semibold">${monthShort}</span>
-              <span class="text-2xl sm:text-3xl font-extrabold leading-none">${d}</span>
-            </div>
-            <!-- Conteúdo -->
-            <div class="flex-1 space-y-2">
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <h4 class="font-bold text-base sm:text-lg text-brand-dark">${ev.title}</h4>
-                ${groupBadge}
-              </div>
-              <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-500">
-                <span class="flex items-center gap-1">🕒 ${ev.time}</span>
-                <span class="flex items-center gap-1">📍 ${ev.location || 'Igreja Batista Geração'}</span>
-              </div>
-              ${ev.description ? `<p class="text-sm text-slate-600">${ev.description}</p>` : ''}
-              <div class="flex flex-wrap items-center gap-2 pt-2">
-                <a href="${buildGoogleCalendarUrl(ev)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-semibold bg-brand-dark hover:bg-brand-navy text-white px-3.5 py-2 rounded-lg transition">
-                  📅 Adicionar ao Google Agenda
-                </a>
-                <button onclick="downloadIcsEvent('${ev.id}')" class="inline-flex items-center gap-1.5 text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-800 px-3.5 py-2 rounded-lg transition">
-                  🍎 Apple / Outlook (.ics)
-                </button>
-              </div>
-            </div>
-          </article>
-        `;
-      }).join('');
-    }
-
-    function copyNoticeForWhatsApp(noticeId) {
-      const n = appData.notices.find(item => item.id === noticeId);
-      if (!n) return;
-      const text = `📢 *AVISO — MINISTÉRIO YOU | IBG*\n\n*${n.title}*\n${n.body}\n\n📅 Enviado via Hub Ministério You`;
-      copyTextToClipboard(text)
-        .then(() => showToast('Aviso copiado! Cole no grupo do WhatsApp.'))
-        .catch(() => showToast('Não foi possível copiar automaticamente.', 'error'));
-    }
-
-    function renderPublicNotices() {
-      const container = document.getElementById('public-notices-list');
-      if (!appData.notices.length) {
-        container.innerHTML = `<div class="bg-white border border-dashed border-slate-300 rounded-2xl p-6 text-center text-sm text-slate-500">Nenhum aviso no momento.</div>`;
-        return;
-      }
-      container.innerHTML = appData.notices.map(n => `
-        <div class="rounded-2xl border p-4 shadow-sm space-y-2.5 ${n.highlight ? 'bg-blue-50/70 border-blue-200' : 'bg-white border-slate-200'}">
-          <div class="flex items-start justify-between gap-2">
-            <h4 class="font-bold text-sm text-brand-dark">${n.highlight ? '⚡ ' : ''}${n.title}</h4>
-            ${n.highlight ? '<span class="shrink-0 text-[10px] font-bold uppercase bg-blue-600 text-white px-2 py-0.5 rounded-full">Destaque</span>' : ''}
-          </div>
-          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">${n.body}</p>
-          <button onclick="copyNoticeForWhatsApp('${n.id}')" class="inline-flex items-center gap-1.5 text-xs font-semibold bg-brand-whatsapp hover:bg-brand-whatsappDark text-white px-3 py-1.5 rounded-lg transition shadow-sm">
-            💬 Copiar para WhatsApp
-          </button>
-        </div>
-      `).join('');
-    }
-
-    function renderPublicBirthdays() {
-      const now = new Date();
-      const currentMonth = now.getMonth() + 1;
-      const monthLabel = now.toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' });
-      document.getElementById('current-month-label').textContent = monthLabel;
-
-      const list = appData.youth
-        .filter(y => y.birthdate && Number(y.birthdate.split('-')[1]) === currentMonth)
-        .sort((a, b) => Number(a.birthdate.split('-')[2]) - Number(b.birthdate.split('-')[2]));
-
-      document.getElementById('birthdays-count-badge').textContent = list.length;
-      const container = document.getElementById('public-birthdays-list');
-
-      if (!list.length) {
-        container.innerHTML = `<p class="text-xs text-slate-500 text-center py-3">Nenhum aniversariante cadastrado neste mês.</p>`;
-        return;
-      }
-
-      container.innerHTML = list.map(y => {
-        const day = y.birthdate.split('-')[2];
-        const msg = `Feliz aniversário, ${y.name.split(' ')[0]}! 🎉 Que Deus abençoe muito seu novo ciclo! Um abraço da galera do Ministério You | IBG 🙌`;
-        return `
-          <div class="flex items-center justify-between gap-3 p-2.5 rounded-xl bg-slate-50 border border-slate-100">
-            <div class="flex items-center gap-3 min-w-0">
-              ${y.photo
-                ? `<img src="${y.photo}" alt="${y.name}" class="w-10 h-10 rounded-full object-cover shrink-0 border border-slate-200" />`
-                : `<div class="w-10 h-10 rounded-full bg-brand-navy text-white text-xs font-bold flex items-center justify-center shrink-0">${getInitials(y.name)}</div>`
-              }
-              <div class="min-w-0">
-                <p class="text-sm font-semibold text-brand-dark truncate">${y.name}</p>
-                <p class="text-xs text-slate-500">Dia ${day} • ${y.group} anos</p>
-              </div>
-            </div>
-            <a href="${formatWhatsAppLink(y.phone, msg)}" target="_blank" rel="noopener noreferrer" class="shrink-0 text-xs font-semibold bg-brand-whatsapp/15 text-emerald-800 hover:bg-brand-whatsapp hover:text-white px-2.5 py-1.5 rounded-lg transition">
-              Parabéns
-            </a>
-          </div>
-        `;
-      }).join('');
-    }
-
-    function renderPublicArea() {
-      renderPublicEvents();
-      renderPublicNotices();
-      renderPublicBirthdays();
-    }
-
-    // =========================================================
-    // PEDIDOS DE ORAÇÃO (Público -> Líderes)
-    // =========================================================
-    function openPrayerModal() {
-      document.getElementById('prayer-modal').classList.remove('hidden');
-    }
-    function closePrayerModal() {
-      document.getElementById('prayer-modal').classList.add('hidden');
-    }
-    function handleSubmitPrayer(e) {
-      e.preventDefault();
-      const name = document.getElementById('prayer-name').value.trim() || 'Anônimo';
-      const text = document.getElementById('prayer-text').value.trim();
-      if (!text) return;
-      appData.prayers.unshift({
-        id: 'p_' + Date.now(),
-        name,
-        text,
-        prayed: false,
-        createdAt: new Date().toISOString()
-      });
-      dbService.save(appData);
-      document.getElementById('prayer-name').value = '';
-      document.getElementById('prayer-text').value = '';
-      closePrayerModal();
-      showToast('Seu pedido foi enviado para a liderança. Estamos orando!');
-    }
-
-    // =========================================================
-    // RENDERIZAÇÃO: ÁREA DOS LÍDERES
-    // =========================================================
-    function renderLeaderAll() {
-      renderDashboardOverview();
-      renderYouthList();
-      renderLeaderEventsAndNotices();
-      renderLeaderPrayers();
-    }
-
-    function renderDashboardOverview() {
-      const total = appData.youth.length;
-      const g13 = appData.youth.filter(y => y.group === '13-15').length;
-      const g16 = appData.youth.filter(y => y.group === '16-18').length;
-      const missing = appData.youth.filter(y => y.isMissing);
-      const pendingPrayers = appData.prayers.filter(p => !p.prayed);
-
-      // Atualiza badge na aba de oração
-      const badge = document.getElementById('prayer-pending-badge');
-      badge.textContent = pendingPrayers.length;
-      badge.classList.toggle('hidden', pendingPrayers.length === 0);
-
-      document.getElementById('dashboard-stats-grid').innerHTML = `
-        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
-          <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Total de Jovens</p>
-          <p class="text-3xl font-extrabold text-brand-dark mt-1">${total}</p>
-          <p class="text-xs text-slate-400 mt-1">Cadastrados no hub</p>
-        </div>
-        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
-          <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider">13–15 vs 16–18</p>
-          <p class="text-2xl font-extrabold text-brand-dark mt-1">${g13} <span class="text-sm font-medium text-slate-400">/</span> ${g16}</p>
-          <p class="text-xs text-slate-400 mt-1">${g13} juniores • ${g16} veteranos</p>
-        </div>
-        <div class="bg-amber-50 rounded-2xl border border-amber-200 p-5 shadow-sm">
-          <p class="text-xs font-semibold text-amber-800 uppercase tracking-wider">Ausentes / Sumidos</p>
-          <p class="text-3xl font-extrabold text-amber-700 mt-1">${missing.length}</p>
-          <p class="text-xs text-amber-700/80 mt-1">Precisam de contato</p>
-        </div>
-        <div class="bg-blue-50 rounded-2xl border border-blue-200 p-5 shadow-sm">
-          <p class="text-xs font-semibold text-blue-800 uppercase tracking-wider">Pedidos de Oração</p>
-          <p class="text-3xl font-extrabold text-blue-700 mt-1">${pendingPrayers.length}</p>
-          <p class="text-xs text-blue-700/80 mt-1">Pendentes (${appData.prayers.length} total)</p>
-        </div>
-      `;
-
-      // Lista rápida de sumidos
-      const missingContainer = document.getElementById('dashboard-missing-list');
-      if (!missing.length) {
-        missingContainer.innerHTML = `<p class="text-sm text-emerald-700 bg-emerald-50 p-3 rounded-xl">🎉 Nenhum jovem marcado como ausente no momento!</p>`;
-      } else {
-        missingContainer.innerHTML = missing.map(y => {
-          const msg = `Oi ${y.name.split(' ')[0]}! Tudo bem? Sentimos sua falta nos últimos encontros do Ministério You! Como você está?`;
-          return `
-            <div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-amber-50/60 border border-amber-100">
-              <div class="min-w-0">
-                <p class="text-sm font-bold text-brand-dark truncate">${y.name} <span class="text-xs font-normal text-slate-500">(${y.group})</span></p>
-                <p class="text-xs text-slate-600 truncate">${y.notes || 'Sem observações.'}</p>
-              </div>
-              <a href="${formatWhatsAppLink(y.phone, msg)}" target="_blank" rel="noopener noreferrer" class="shrink-0 text-xs font-semibold bg-brand-whatsapp hover:bg-brand-whatsappDark text-white px-3 py-1.5 rounded-lg transition">
-                Chamar no Zap
-              </a>
-            </div>
-          `;
-        }).join('');
-      }
-
-      // Lista rápida de orações
-      const prayerContainer = document.getElementById('dashboard-prayers-list');
-      const recentPrayers = appData.prayers.slice(0, 3);
-      if (!recentPrayers.length) {
-        prayerContainer.innerHTML = `<p class="text-sm text-slate-500">Nenhum pedido de oração recebido ainda.</p>`;
-      } else {
-        prayerContainer.innerHTML = recentPrayers.map(p => `
-          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/80 space-y-1">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-bold text-brand-dark">${p.name}</span>
-              <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full ${p.prayed ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">${p.prayed ? 'Orado' : 'Pendente'}</span>
-            </div>
-            <p class="text-xs text-slate-600">${p.text}</p>
-          </div>
-        `).join('');
-      }
-    }
-
-    // CADASTRO DE JOVENS
-    function setYouthFilter(filter) {
-      youthFilter = filter;
-      document.querySelectorAll('.youth-filter-btn').forEach(btn => {
-        const active = btn.dataset.youthFilter === filter;
-        if (filter === 'Sumidos' && active) {
-          btn.className = 'youth-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-amber-500 text-white transition';
-        } else if (active) {
-          btn.className = 'youth-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-brand-dark text-white transition';
-        } else {
-          btn.className = btn.dataset.youthFilter === 'Sumidos'
-            ? 'youth-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-amber-700 hover:bg-amber-50 transition'
-            : 'youth-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 transition';
-        }
-      });
-      renderYouthList();
-    }
-
-    function renderYouthList() {
-      const search = (document.getElementById('youth-search').value || '').toLowerCase().trim();
-      const container = document.getElementById('youth-cards-grid');
-
-      const filtered = appData.youth.filter(y => {
-        const matchesFilter = youthFilter === 'Todos'
-          || (youthFilter === 'Sumidos' ? y.isMissing : y.group === youthFilter);
-        const matchesSearch = !search
-          || y.name.toLowerCase().includes(search)
-          || (y.parentName || '').toLowerCase().includes(search);
-        return matchesFilter && matchesSearch;
-      });
-
-      if (!filtered.length) {
-        container.innerHTML = `<div class="md:col-span-2 xl:col-span-3 bg-white border border-dashed border-slate-300 rounded-2xl p-8 text-center text-sm text-slate-500">Nenhum jovem encontrado com os filtros atuais.</div>`;
-        return;
-      }
-
-      container.innerHTML = filtered.map(y => {
-        const youthMsg = y.isMissing
-          ? `Oi ${y.name.split(' ')[0]}! Tudo bem? Sentimos sua falta nos encontros do Ministério You! Como você está?`
-          : `Oi ${y.name.split(' ')[0]}! Tudo bem? Passando para dar um oi da liderança do Ministério You | IBG 🙌`;
-        const parentMsg = `Olá ${y.parentName}, tudo bem? Aqui é da liderança do Ministério You da Igreja Batista Geração, entrando em contato sobre o(a) ${y.name}.`;
-
-        return `
-          <div class="bg-white rounded-2xl border ${y.isMissing ? 'border-amber-300 ring-1 ring-amber-200' : 'border-slate-200'} shadow-sm p-5 flex flex-col justify-between gap-4">
-            <div class="space-y-3">
-              <div class="flex items-start justify-between gap-3">
-                <div class="flex items-center gap-3 min-w-0">
-                  ${y.photo
-                    ? `<img src="${y.photo}" alt="${y.name}" class="w-12 h-12 rounded-full object-cover shrink-0 border border-slate-200" />`
-                    : `<div class="w-12 h-12 rounded-full bg-brand-navy text-white font-bold flex items-center justify-center shrink-0">${getInitials(y.name)}</div>`
-                  }
-                  <div class="min-w-0">
-                    <h4 class="font-bold text-brand-dark truncate">${y.name}</h4>
-                    <div class="flex flex-wrap items-center gap-1.5 mt-0.5">
-                      <span class="text-[11px] font-semibold bg-slate-100 text-slate-700 px-2 py-0.5 rounded-full">${y.group} anos</span>
-                      ${y.isMissing ? '<span class="text-[11px] font-bold bg-amber-100 text-amber-800 px-2 py-0.5 rounded-full">Sumido(a)</span>' : ''}
-                    </div>
-                  </div>
-                </div>
-                <div class="flex items-center gap-1 shrink-0">
-                  <button onclick="openYouthModal('${y.id}')" title="Editar" class="p-1.5 rounded-lg text-slate-500 hover:bg-slate-100 hover:text-brand-dark transition">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
-                  </button>
-                  <button onclick="deleteYouth('${y.id}')" title="Excluir" class="p-1.5 rounded-lg text-slate-400 hover:bg-red-50 hover:text-red-600 transition">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
-                  </button>
-                </div>
-              </div>
-
-              <div class="text-xs text-slate-600 space-y-1 bg-slate-50 p-3 rounded-xl">
-                <p><strong>🎂 Nascimento:</strong> ${formatDateBR(y.birthdate)}</p>
-                <p><strong>📱 Jovem:</strong> ${y.phone}</p>
-                <p><strong>👪 Responsável:</strong> ${y.parentName} (${y.parentPhone})</p>
-              </div>
-
-              ${y.notes ? `<p class="text-xs text-slate-600 italic bg-blue-50/50 border-l-2 border-blue-400 px-3 py-2 rounded-r-lg">${y.notes}</p>` : ''}
-            </div>
-
-            <!-- Ações Diretas no WhatsApp -->
-            <div class="grid grid-cols-2 gap-2 pt-1">
-              <a href="${formatWhatsAppLink(y.phone, youthMsg)}" target="_blank" rel="noopener noreferrer" class="text-center text-xs font-semibold bg-brand-whatsapp hover:bg-brand-whatsappDark text-white py-2 px-2.5 rounded-xl transition flex items-center justify-center gap-1">
-                💬 Zap Jovem
-              </a>
-              <a href="${formatWhatsAppLink(y.parentPhone, parentMsg)}" target="_blank" rel="noopener noreferrer" class="text-center text-xs font-semibold bg-slate-800 hover:bg-brand-dark text-white py-2 px-2.5 rounded-xl transition flex items-center justify-center gap-1">
-                💬 Zap Pais
-              </a>
-            </div>
-          </div>
-        `;
-      }).join('');
-    }
-
-    function openYouthModal(id = '') {
-      const modal = document.getElementById('youth-modal');
-      const title = document.getElementById('youth-modal-title');
-      uploadedPhotoBase64 = '';
-      document.getElementById('youth-photo-file').value = '';
-
-      if (id) {
-        const y = appData.youth.find(item => item.id === id);
-        if (!y) return;
-        title.textContent = 'Editar Jovem';
-        document.getElementById('youth-id').value = y.id;
-        document.getElementById('youth-name').value = y.name;
-        document.getElementById('youth-group').value = y.group;
-        document.getElementById('youth-birthdate').value = y.birthdate;
-        document.getElementById('youth-phone').value = y.phone;
-        document.getElementById('youth-parent-name').value = y.parentName;
-        document.getElementById('youth-parent-phone').value = y.parentPhone;
-        document.getElementById('youth-photo-url').value = y.photo && !y.photo.startsWith('data:') ? y.photo : '';
-        document.getElementById('youth-missing').checked = !!y.isMissing;
-        document.getElementById('youth-notes').value = y.notes || '';
-        uploadedPhotoBase64 = y.photo || '';
-        renderPhotoPreview(y.photo, getInitials(y.name));
-      } else {
-        title.textContent = 'Cadastrar Jovem';
-        document.getElementById('youth-form').reset();
-        document.getElementById('youth-id').value = '';
-        renderPhotoPreview('', '?');
-      }
-      modal.classList.remove('hidden');
-    }
-
-    function closeYouthModal() {
-      document.getElementById('youth-modal').classList.add('hidden');
-    }
-
-    function renderPhotoPreview(src, fallbackText) {
-      const box = document.getElementById('youth-photo-preview');
-      if (src) {
-        box.innerHTML = `<img src="${src}" alt="Preview" class="w-full h-full object-cover" />`;
-      } else {
-        box.textContent = fallbackText || '?';
-      }
-    }
-
-    function updatePhotoPreviewFromUrl() {
-      const url = document.getElementById('youth-photo-url').value.trim();
-      uploadedPhotoBase64 = url;
-      renderPhotoPreview(url, getInitials(document.getElementById('youth-name').value));
-    }
-
-    function handlePhotoUpload(e) {
-      const file = e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        uploadedPhotoBase64 = reader.result;
-        document.getElementById('youth-photo-url').value = '';
-        renderPhotoPreview(uploadedPhotoBase64, '?');
-      };
-      reader.readAsDataURL(file);
-    }
-
-    function handleSaveYouth(e) {
-      e.preventDefault();
-      const id = document.getElementById('youth-id').value;
-      const photoUrl = document.getElementById('youth-photo-url').value.trim();
-      const payload = {
-        id: id || 'y_' + Date.now(),
-        name: document.getElementById('youth-name').value.trim(),
-        group: document.getElementById('youth-group').value,
-        birthdate: document.getElementById('youth-birthdate').value,
-        phone: document.getElementById('youth-phone').value.trim(),
-        parentName: document.getElementById('youth-parent-name').value.trim(),
-        parentPhone: document.getElementById('youth-parent-phone').value.trim(),
-        photo: uploadedPhotoBase64 || photoUrl || '',
-        isMissing: document.getElementById('youth-missing').checked,
-        notes: document.getElementById('youth-notes').value.trim()
-      };
-
-      if (id) {
-        const idx = appData.youth.findIndex(item => item.id === id);
-        if (idx >= 0) appData.youth[idx] = payload;
-        showToast('Cadastro atualizado com sucesso!');
-      } else {
-        appData.youth.unshift(payload);
-        showToast('Jovem cadastrado com sucesso!');
-      }
-
-      dbService.save(appData);
-      closeYouthModal();
-      renderLeaderAll();
-      renderPublicBirthdays();
-    }
-
-    function deleteYouth(id) {
-      const y = appData.youth.find(item => item.id === id);
-      if (!y) return;
-      appData.youth = appData.youth.filter(item => item.id !== id);
-      dbService.save(appData);
-      showToast(`${y.name} removido do cadastro.`, 'info');
-      renderLeaderAll();
-      renderPublicBirthdays();
-    }
-
-    // GERENCIAR EVENTOS & AVISOS
-    function handleCreateEvent(e) {
-      e.preventDefault();
-      const ev = {
-        id: 'e_' + Date.now(),
-        title: document.getElementById('event-title').value.trim(),
-        date: document.getElementById('event-date').value,
-        time: document.getElementById('event-time').value,
-        group: document.getElementById('event-group').value,
-        location: document.getElementById('event-location').value.trim() || 'Igreja Batista Geração',
-        description: document.getElementById('event-desc').value.trim()
-      };
-      appData.events.push(ev);
-      dbService.save(appData);
-      e.target.reset();
-      showToast('Evento publicado na agenda!');
-      renderLeaderEventsAndNotices();
-      renderPublicEvents();
-    }
-
-    function deleteEvent(id) {
-      appData.events = appData.events.filter(ev => ev.id !== id);
-      dbService.save(appData);
-      showToast('Evento excluído.', 'info');
-      renderLeaderEventsAndNotices();
-      renderPublicEvents();
-    }
-
-    function handleCreateNotice(e) {
-      e.preventDefault();
-      const n = {
-        id: 'n_' + Date.now(),
-        title: document.getElementById('notice-title').value.trim(),
-        body: document.getElementById('notice-body').value.trim(),
-        highlight: document.getElementById('notice-highlight').checked,
-        createdAt: new Date().toISOString()
-      };
-      appData.notices.unshift(n);
-      dbService.save(appData);
-      e.target.reset();
-      showToast('Aviso publicado!');
-      renderLeaderEventsAndNotices();
-      renderPublicNotices();
-    }
-
-    function deleteNotice(id) {
-      appData.notices = appData.notices.filter(n => n.id !== id);
-      dbService.save(appData);
-      showToast('Aviso removido.', 'info');
-      renderLeaderEventsAndNotices();
-      renderPublicNotices();
-    }
-
-    function renderLeaderEventsAndNotices() {
-      const evContainer = document.getElementById('leader-events-list');
-      evContainer.innerHTML = appData.events.length
-        ? appData.events.sort((a, b) => a.date.localeCompare(b.date)).map(ev => `
-            <div class="flex items-start justify-between gap-2 p-3 rounded-xl bg-slate-50 border border-slate-200">
-              <div class="min-w-0">
-                <p class="text-sm font-bold text-brand-dark truncate">${ev.title}</p>
-                <p class="text-xs text-slate-500">${formatDateBR(ev.date)} às ${ev.time} • ${ev.group}</p>
-                <a href="${buildGoogleCalendarUrl(ev)}" target="_blank" rel="noopener noreferrer" class="inline-block text-[11px] font-semibold text-blue-600 hover:underline mt-1">
-                  + Google Agenda
-                </a>
-              </div>
-              <button onclick="deleteEvent('${ev.id}')" class="text-xs text-red-600 hover:bg-red-50 px-2 py-1 rounded-lg font-semibold shrink-0">Excluir</button>
-            </div>
-          `).join('')
-        : `<p class="text-xs text-slate-500">Nenhum evento cadastrado.</p>`;
-
-      const nContainer = document.getElementById('leader-notices-list');
-      nContainer.innerHTML = appData.notices.length
-        ? appData.notices.map(n => `
-            <div class="flex items-start justify-between gap-2 p-3 rounded-xl bg-slate-50 border border-slate-200">
-              <div class="min-w-0">
-                <p class="text-sm font-bold text-brand-dark truncate">${n.highlight ? '⚡ ' : ''}${n.title}</p>
-                <p class="text-xs text-slate-500 line-clamp-2">${n.body}</p>
-              </div>
-              <button onclick="deleteNotice('${n.id}')" class="text-xs text-red-600 hover:bg-red-50 px-2 py-1 rounded-lg font-semibold shrink-0">Excluir</button>
-            </div>
-          `).join('')
-        : `<p class="text-xs text-slate-500">Nenhum aviso cadastrado.</p>`;
-    }
-
-    // PEDIDOS DE ORAÇÃO (Líderes)
-    function togglePrayerStatus(id) {
-      const p = appData.prayers.find(item => item.id === id);
-      if (!p) return;
-      p.prayed = !p.prayed;
-      dbService.save(appData);
-      renderLeaderPrayers();
-      renderDashboardOverview();
-      showToast(p.prayed ? 'Pedido marcado como orado!' : 'Pedido reaberto como pendente.', 'info');
-    }
-
-    function renderLeaderPrayers() {
-      const container = document.getElementById('leader-prayers-list');
-      if (!appData.prayers.length) {
-        container.innerHTML = `<div class="md:col-span-2 bg-white border border-dashed border-slate-300 rounded-2xl p-8 text-center text-sm text-slate-500">Nenhum pedido de oração recebido ainda.</div>`;
-        return;
-      }
-      container.innerHTML = appData.prayers.map(p => `
-        <div class="bg-white rounded-2xl border ${p.prayed ? 'border-slate-200 opacity-80' : 'border-blue-200'} shadow-sm p-5 flex flex-col justify-between gap-3">
-          <div class="space-y-2">
-            <div class="flex items-center justify-between gap-2">
-              <span class="text-sm font-bold text-brand-dark">${p.name}</span>
-              <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full ${p.prayed ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">${p.prayed ? '✓ Orado' : 'Pendente'}</span>
-            </div>
-            <p class="text-sm text-slate-700 leading-relaxed">${p.text}</p>
-          </div>
-          <div class="flex justify-end">
-            <button onclick="togglePrayerStatus('${p.id}')" class="text-xs font-semibold px-3.5 py-1.5 rounded-lg transition ${p.prayed ? 'bg-slate-100 text-slate-700 hover:bg-slate-200' : 'bg-brand-dark text-white hover:bg-brand-navy'}">
-              ${p.prayed ? 'Marcar como pendente' : 'Marcar como Orado'}
-            </button>
-          </div>
-        </div>
-      `).join('');
-    }
-
-    // Inicialização
-    window.addEventListener('DOMContentLoaded', () => {
-      renderPublicArea();
-    });
-  </script>
-</body>
-</html>
+      <form id="form-oracao" class="space-y-3">
+        <input id="or-nome" type="text" placeholder="Seu nome (opcional se anônimo)" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+        <select
