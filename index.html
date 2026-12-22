@@ -165,6 +165,11 @@
           </div>
 
           <div class="bg-white border border-slate-200 rounded-2xl p-5">
+            <h3 class="font-bold text-navy mb-3">Aniversariantes do Mês</h3>
+            <div id="lista-aniversariantes-dash" class="space-y-2 text-sm text-slate-500">Nenhum aniversariante este mês.</div>
+          </div>
+
+          <div class="bg-white border border-slate-200 rounded-2xl p-5">
             <h3 class="font-bold text-navy mb-3">Atenção Pastoral (Sumidos)</h3>
             <div id="lista-sumidos-dash" class="space-y-2 text-sm text-slate-500">Nenhum jovem marcado como sumido.</div>
           </div>
@@ -176,6 +181,7 @@
               <button type="button" onclick="filtrarJovens('Todos')" class="filtro-jv px-3 py-1.5 rounded-full bg-navy text-white" data-filtro="Todos">Todos</button>
               <button type="button" onclick="filtrarJovens('13-15')" class="filtro-jv px-3 py-1.5 rounded-full bg-white border border-slate-200 text-slate-600" data-filtro="13-15">13–15</button>
               <button type="button" onclick="filtrarJovens('16-18')" class="filtro-jv px-3 py-1.5 rounded-full bg-white border border-slate-200 text-slate-600" data-filtro="16-18">16–18</button>
+              <button type="button" onclick="filtrarJovens('Aniversariantes')" class="filtro-jv px-3 py-1.5 rounded-full bg-white border border-slate-200 text-slate-600" data-filtro="Aniversariantes">Aniversariantes</button>
               <button type="button" onclick="filtrarJovens('Sumidos')" class="filtro-jv px-3 py-1.5 rounded-full bg-white border border-slate-200 text-slate-600" data-filtro="Sumidos">Sumidos</button>
             </div>
             <button type="button" onclick="abrirModalJovemAdmin()"
@@ -203,7 +209,7 @@
                   <option value="16-18">16–18 anos</option>
                 </select>
               </div>
-              <input id="ev-link" type="url" placeholder="Link (Forms, Instagram, inscrição - opcional)" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+              <input id="ev-link" type="text" placeholder="Link (ex: forms.gle/... ou instagram.com/...)" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
               <textarea id="ev-desc" rows="2" placeholder="Descrição (opcional)" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"></textarea>
               <button type="submit" class="w-full bg-navy text-white text-sm font-semibold py-2.5 rounded-xl hover:bg-navy-light transition">Publicar Evento</button>
             </form>
@@ -219,7 +225,7 @@
                 <option value="13-15">13–15 anos</option>
                 <option value="16-18">16–18 anos</option>
               </select>
-              <input id="av-link" type="url" placeholder="Link (Forms, Instagram, grupo - opcional)" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+              <input id="av-link" type="text" placeholder="Link (ex: forms.gle/... ou instagram.com/...)" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
               <textarea id="av-mensagem" rows="3" required placeholder="Texto do aviso..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"></textarea>
               <button type="submit" class="w-full bg-navy text-white text-sm font-semibold py-2.5 rounded-xl hover:bg-navy-light transition">Publicar Aviso</button>
             </form>
@@ -285,7 +291,7 @@
     </div>
   </div>
 
-  <!-- MODAL FOTO AMPLIADA (LIGHTBOX) -->
+  <!-- MODAL FOTO AMPLIADA -->
   <div id="modal-foto" onclick="fecharFotoGrande()" class="hidden fixed inset-0 bg-black/80 z-[60] flex items-center justify-center p-4">
     <div onclick="event.stopPropagation()" class="relative bg-white rounded-2xl p-3 max-w-md w-full flex flex-col items-center gap-2 shadow-xl">
       <button type="button" onclick="fecharFotoGrande()" class="absolute top-2 right-3 text-slate-500 hover:text-navy text-2xl leading-none">&times;</button>
@@ -334,7 +340,7 @@
 
     let eventos = [];
     let avisos = [];
-    let aniversariantes = [];
+    let aniversariantesPub = [];
     let jovens = [];
     let oracoes = [];
     let filtroEv = 'Todos';
@@ -347,553 +353,50 @@
     const escapeHtml = (str = '') => String(str)
       .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     const limparFone = (f) => (f || '').replace(/\D/g, '');
+
+    function normalizarLink(url = '') {
+      const limpo = String(url || '').trim();
+      if (!limpo) return '';
+      if (/^https?:\/\//i.test(limpo)) return limpo;
+      return `https://${limpo}`;
+    }
+
+    function parseNascimento(iso = '') {
+      const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso).trim());
+      if (!m) return null;
+      return { ano: Number(m[1]), mes: Number(m[2]), dia: Number(m[3]) };
+    }
+
     const formatarDataBR = (iso) => {
-      if (!iso || !iso.includes('-')) return iso || '';
-      const [y, m, d] = iso.split('-');
-      return `${d}/${m}/${y}`;
+      const p = parseNascimento(iso);
+      if (!p) return iso || '';
+      return `${String(p.dia).padStart(2, '0')}/${String(p.mes).padStart(2, '0')}/${p.ano}`;
     };
 
-    function calcularIdade(iso) {
-      if (!iso) return null;
-      const [y, m, d] = iso.split('-').map(Number);
+    function statusAniversario(iso) {
+      const p = parseNascimento(iso);
+      if (!p) return { ehMes: false, ehHoje: false, dia: null, mes: null };
       const hoje = new Date();
-      let idade = hoje.getFullYear() - y;
-      const mesDiff = hoje.getMonth() + 1 - m;
-      if (mesDiff < 0 || (mesDiff === 0 && hoje.getDate() < d)) idade--;
-      return idade;
+      const mesAtual = hoje.getMonth() + 1;
+      const diaAtual = hoje.getDate();
+      return {
+        ehMes: p.mes === mesAtual,
+        ehHoje: p.mes === mesAtual && p.dia === diaAtual,
+        dia: p.dia,
+        mes: p.mes
+      };
     }
 
     function calcularFaixaPorNascimento(iso) {
-      const idade = calcularIdade(iso);
-      if (idade === null || Number.isNaN(idade)) return { faixa: '13-15', label: 'Informe a data de nascimento' };
+      const p = parseNascimento(iso);
+      if (!p) return { faixa: '13-15', label: 'Informe a data de nascimento' };
+      const hoje = new Date();
+      let idade = hoje.getFullYear() - p.ano;
+      const mesDiff = (hoje.getMonth() + 1) - p.mes;
+      if (mesDiff < 0 || (mesDiff === 0 && hoje.getDate() < p.dia)) idade--;
       if (idade <= 15) return { faixa: '13-15', label: `Faixa automática: 13–15 (${idade} anos)` };
       return { faixa: '16-18', label: `Faixa automática: 16–18 (${idade} anos)` };
     }
 
     window.atualizarFaixaPreview = () => {
-      const iso = document.getElementById('jv-nasc').value;
-      document.getElementById('jv-faixa-preview').textContent = calcularFaixaPorNascimento(iso).label;
-    };
-
-    window.abrirFotoGrande = (src, nome = '') => {
-      if (!src) return;
-      document.getElementById('modal-foto-img').src = src;
-      document.getElementById('modal-foto-nome').textContent = nome;
-      document.getElementById('modal-foto').classList.remove('hidden');
-    };
-
-    window.abrirFotoJovemPorId = (id) => {
-      const j = jovens.find(item => item.id === id);
-      if (!j || !j.fotoBase64) return;
-      abrirFotoGrande(j.fotoBase64, j.nome || '');
-    };
-
-    window.fecharFotoGrande = () => {
-      document.getElementById('modal-foto').classList.add('hidden');
-    };
-
-    window.processarFoto = (event) => {
-      const file = event.target.files?.[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = (e) => {
-        const img = new Image();
-        img.onload = () => {
-          const canvas = document.createElement('canvas');
-          const max = 320;
-          const scale = Math.min(1, max / Math.max(img.width, img.height));
-          canvas.width = Math.round(img.width * scale);
-          canvas.height = Math.round(img.height * scale);
-          canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
-          fotoBase64Atual = canvas.toDataURL('image/jpeg', 0.65);
-          const prev = document.getElementById('jv-foto-preview');
-          prev.src = fotoBase64Atual;
-          prev.classList.remove('hidden');
-        };
-        img.src = e.target.result;
-      };
-      reader.readAsDataURL(file);
-    };
-
-    function mostrarAvisoSistema(msg) {
-      const el = document.getElementById('aviso-sistema');
-      if (!msg) { el.classList.add('hidden'); return; }
-      el.textContent = msg;
-      el.classList.remove('hidden');
-    }
-
-    window.mostrarArea = (area) => {
-      document.getElementById('area-publica').classList.toggle('hidden', area !== 'publica');
-      document.getElementById('area-lider').classList.toggle('hidden', area !== 'lider');
-    };
-
-    window.mostrarAbaLider = (aba) => {
-      ['dashboard', 'jovens', 'agenda', 'oracao'].forEach(a => {
-        document.getElementById(`aba-${a}`).classList.toggle('hidden', a !== aba);
-      });
-      document.querySelectorAll('.aba-lider').forEach(btn => {
-        const ativo = btn.dataset.aba === aba;
-        btn.className = ativo
-          ? 'aba-lider px-4 py-2 rounded-xl text-sm font-semibold bg-navy text-white'
-          : 'aba-lider px-4 py-2 rounded-xl text-sm font-semibold bg-white border border-slate-200 text-slate-600';
-      });
-    };
-
-    window.abrirGoogleAgendaPorId = (id) => {
-      const ev = eventos.find(e => e.id === id);
-      if (!ev) return;
-      const dt = (ev.data || '').replace(/-/g, '');
-      const [hh = '19', mm = '00'] = (ev.hora || '19:00').split(':');
-      const endH = String(Math.min(23, parseInt(hh, 10) + 2)).padStart(2, '0');
-      const detalhes = [ev.descricao, ev.link ? `Link: ${ev.link}` : ''].filter(Boolean).join('\n');
-      const url = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(ev.titulo || '')}&dates=${dt}T${hh}${mm}00/${dt}T${endH}${mm}00&details=${encodeURIComponent(detalhes)}&location=${encodeURIComponent(ev.local || '')}`;
-      window.open(url, '_blank', 'noopener,noreferrer');
-    };
-
-    window.baixarICSPorId = (id) => {
-      const ev = eventos.find(e => e.id === id);
-      if (!ev) return;
-      const dt = (ev.data || '').replace(/-/g, '');
-      const hr = (ev.hora || '19:00').replace(':', '');
-      const desc = [ev.descricao, ev.link].filter(Boolean).join(' - ').replace(/\r?\n/g, ' ');
-      const ics = [
-        'BEGIN:VCALENDAR', 'VERSION:2.0', 'BEGIN:VEVENT',
-        `SUMMARY:${(ev.titulo || 'Evento').replace(/\r?\n/g, ' ')}`,
-        `DTSTART:${dt}T${hr}00`,
-        `LOCATION:${(ev.local || '').replace(/\r?\n/g, ' ')}`,
-        `DESCRIPTION:${desc}`, 'END:VEVENT', 'END:VCALENDAR'
-      ].join('\r\n');
-      const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = `${(ev.titulo || 'evento').replace(/\s+/g, '_')}.ics`;
-      a.click();
-    };
-
-    onSnapshot(collection(db, 'eventos'), (snap) => {
-      eventos = snap.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => (a.data || '').localeCompare(b.data || ''));
-      renderEventos();
-      atualizarStats();
-      mostrarAvisoSistema('');
-    }, (err) => {
-      console.error('eventos:', err);
-      mostrarAvisoSistema('Não foi possível carregar a agenda (verifique as regras do Firestore).');
-      renderEventos();
-    });
-
-    onSnapshot(collection(db, 'avisos'), (snap) => {
-      avisos = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-      renderAvisos();
-    }, () => renderAvisos());
-
-    onSnapshot(collection(db, 'aniversariantes_mes'), (snap) => {
-      const mesAtual = new Date().getMonth() + 1;
-      aniversariantes = snap.docs.map(d => ({ id: d.id, ...d.data() })).filter(a => Number(a.mes) === mesAtual);
-      renderAniversariantes();
-    }, () => {
-      aniversariantes = [];
-      renderAniversariantes();
-    });
-
-    window.filtrarEventos = (faixa) => {
-      filtroEv = faixa;
-      document.querySelectorAll('.filtro-ev').forEach(btn => {
-        const ativo = btn.dataset.faixa === faixa;
-        btn.className = ativo
-          ? 'filtro-ev px-3 py-1.5 rounded-full bg-navy text-white'
-          : 'filtro-ev px-3 py-1.5 rounded-full bg-white border border-slate-200 text-slate-600';
-      });
-      renderEventos();
-    };
-
-    window.filtrarJovens = (filtro) => {
-      filtroJv = filtro;
-      document.querySelectorAll('.filtro-jv').forEach(btn => {
-        const ativo = btn.dataset.filtro === filtro;
-        btn.className = ativo
-          ? 'filtro-jv px-3 py-1.5 rounded-full bg-navy text-white'
-          : 'filtro-jv px-3 py-1.5 rounded-full bg-white border border-slate-200 text-slate-600';
-      });
-      renderJovens();
-    };
-
-    function renderEventos() {
-      const lista = filtroEv === 'Todos' ? eventos : eventos.filter(e => e.faixa === filtroEv || e.faixa === 'Todos');
-      const el = document.getElementById('lista-eventos-publica');
-      if (!lista.length) {
-        el.innerHTML = '<div class="bg-white border border-slate-200 rounded-2xl p-6 text-center text-slate-500 text-sm">Nenhum evento cadastrado ainda.</div>';
-      } else {
-        el.innerHTML = lista.map(ev => `
-          <div class="bg-white border border-slate-200 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div>
-              <div class="flex items-center gap-2">
-                <span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-navy">${escapeHtml(ev.faixa || 'Todos')}</span>
-                <span class="text-xs text-slate-500">${escapeHtml(formatarDataBR(ev.data))} • ${escapeHtml(ev.hora || '')}</span>
-              </div>
-              <h3 class="font-bold text-navy mt-1">${escapeHtml(ev.titulo || '')}</h3>
-              <p class="text-xs text-slate-500">${escapeHtml(ev.local || '')}${ev.descricao ? ' — ' + escapeHtml(ev.descricao) : ''}</p>
-              ${ev.link ? `<a href="${escapeHtml(ev.link)}" target="_blank" rel="noopener noreferrer" class="inline-block text-xs font-semibold text-navy underline mt-1">Abrir link</a>` : ''}
-            </div>
-            <div class="flex gap-2 shrink-0">
-              <button type="button" onclick="abrirGoogleAgendaPorId('${ev.id}')" class="px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-medium hover:bg-slate-50">Google</button>
-              <button type="button" onclick="baixarICSPorId('${ev.id}')" class="px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-medium hover:bg-slate-50">Apple (.ics)</button>
-            </div>
-          </div>
-        `).join('');
-      }
-
-      const admin = document.getElementById('lista-eventos-admin');
-      if (admin) {
-        admin.innerHTML = eventos.map(ev => `
-          <div class="flex items-center justify-between text-sm bg-slate-50 px-3 py-2 rounded-xl">
-            <span><strong>${escapeHtml(ev.titulo || '')}</strong> (${escapeHtml(formatarDataBR(ev.data))})</span>
-            <button type="button" onclick="excluirDoc('eventos','${ev.id}')" class="text-red-600 text-xs font-medium">Excluir</button>
-          </div>
-        `).join('');
-      }
-    }
-
-    function renderAvisos() {
-      const el = document.getElementById('lista-avisos-publica');
-      if (!avisos.length) {
-        el.innerHTML = '<div class="bg-white border border-slate-200 rounded-2xl p-6 text-center text-slate-500 text-sm">Nenhum aviso publicado ainda.</div>';
-      } else {
-        el.innerHTML = avisos.map(av => `
-          <div class="bg-white border border-slate-200 rounded-2xl p-4 space-y-2">
-            <span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-navy">${escapeHtml(av.faixa || 'Todos')}</span>
-            <h3 class="font-bold text-navy text-sm">${escapeHtml(av.titulo || '')}</h3>
-            <p class="text-sm text-slate-600 whitespace-pre-line">${escapeHtml(av.mensagem || '')}</p>
-            ${av.link ? `<a href="${escapeHtml(av.link)}" target="_blank" rel="noopener noreferrer" class="inline-block text-xs font-semibold text-navy underline">Acessar link</a>` : ''}
-          </div>
-        `).join('');
-      }
-
-      const admin = document.getElementById('lista-avisos-admin');
-      if (admin) {
-        admin.innerHTML = avisos.map(av => `
-          <div class="flex items-center justify-between text-sm bg-slate-50 px-3 py-2 rounded-xl">
-            <span><strong>${escapeHtml(av.titulo || '')}</strong></span>
-            <button type="button" onclick="excluirDoc('avisos','${av.id}')" class="text-red-600 text-xs font-medium">Excluir</button>
-          </div>
-        `).join('');
-      }
-    }
-
-    function renderAniversariantes() {
-      const el = document.getElementById('lista-aniversariantes-publica');
-      if (!aniversariantes.length) {
-        el.innerHTML = 'Nenhum aniversariante cadastrado neste mês.';
-        return;
-      }
-      el.innerHTML = aniversariantes
-        .sort((a, b) => Number(a.dia) - Number(b.dia))
-        .map(a => `<div class="flex items-center justify-between bg-slate-50 px-3 py-2 rounded-xl">
-          <span class="font-medium text-navy">${escapeHtml(a.nome || '')}</span>
-          <span class="text-xs text-slate-500">Dia ${escapeHtml(String(a.dia || ''))}</span>
-        </div>`).join('');
-    }
-
-    function renderJovens() {
-      const el = document.getElementById('lista-jovens');
-      let lista = jovens;
-      if (filtroJv === 'Sumidos') lista = jovens.filter(j => j.sumido);
-      else if (filtroJv !== 'Todos') lista = jovens.filter(j => j.faixa === filtroJv);
-
-      if (!lista.length) {
-        el.innerHTML = '<div class="col-span-full bg-white border border-slate-200 rounded-2xl p-6 text-center text-slate-500 text-sm">Nenhum jovem encontrado neste filtro.</div>';
-        return;
-      }
-
-      el.innerHTML = lista.map(j => {
-        const wpp = limparFone(j.whatsapp);
-        const wppPai = limparFone(j.whatsappPai);
-        const sum = j.sumido ? '<span class="text-xs px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 font-semibold">Sumido</span>' : '';
-        const avatar = j.fotoBase64
-          ? `<button type="button" onclick="abrirFotoJovemPorId('${j.id}')" title="Ver foto maior" class="shrink-0 rounded-full focus:outline-none focus:ring-2 focus:ring-navy"><img src="${j.fotoBase64}" alt="${escapeHtml(j.nome || '')}" class="w-12 h-12 rounded-full object-cover border border-slate-200 hover:opacity-80 transition cursor-pointer" /></button>`
-          : `<div class="w-12 h-12 rounded-full bg-navy text-white flex items-center justify-center font-bold shrink-0">${escapeHtml((j.nome || '?')[0])}</div>`;
-        return `
-          <div class="bg-white border border-slate-200 rounded-2xl p-4 space-y-3">
-            <div class="flex items-start justify-between gap-2">
-              <div class="flex items-start gap-3">
-                ${avatar}
-                <div>
-                  <h4 class="font-bold text-navy">${escapeHtml(j.nome || '')}</h4>
-                  <div class="flex flex-wrap gap-1.5 mt-1">
-                    <span class="text-xs px-2 py-0.5 rounded-full bg-slate-100 text-slate-700">${escapeHtml(j.faixa || '13-15')}</span>
-                    ${j.nascimento ? `<span class="text-xs text-slate-500">Nasc: ${escapeHtml(formatarDataBR(j.nascimento))}</span>` : ''}
-                    ${sum}
-                  </div>
-                  ${j.nomePai ? `<p class="text-xs text-slate-500 mt-1">Responsável: ${escapeHtml(j.nomePai)}</p>` : ''}
-                  ${j.notas ? `<p class="text-xs text-slate-600 mt-1 italic">${escapeHtml(j.notas)}</p>` : ''}
-                </div>
-              </div>
-              <div class="flex gap-1">
-                <button type="button" onclick="editarJovemPorId('${j.id}')" class="text-xs px-2 py-1 rounded border border-slate-200">Editar</button>
-                <button type="button" onclick="excluirDoc('jovens','${j.id}')" class="text-xs px-2 py-1 rounded border border-red-200 text-red-600">Excluir</button>
-              </div>
-            </div>
-            <div class="flex flex-wrap gap-2">
-              ${wpp ? `<a target="_blank" rel="noopener noreferrer" href="https://wa.me/55${wpp}?text=${encodeURIComponent('Oi ' + (j.nome || '') + ', tudo bem? Sentimos sua falta no You!')}" class="text-xs px-3 py-1.5 rounded-lg bg-emerald-600 text-white font-medium">WhatsApp Jovem</a>` : ''}
-              ${wppPai ? `<a target="_blank" rel="noopener noreferrer" href="https://wa.me/55${wppPai}" class="text-xs px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 font-medium">WhatsApp Pai/Mãe</a>` : ''}
-              <button type="button" onclick="alternarSumido('${j.id}', ${!j.sumido})" class="text-xs px-3 py-1.5 rounded-lg border border-amber-300 text-amber-800 font-medium">
-                ${j.sumido ? 'Marcar Ativo' : 'Marcar Sumido'}
-              </button>
-            </div>
-          </div>
-        `;
-      }).join('');
-    }
-
-    function renderOracoes() {
-      const el = document.getElementById('lista-oracoes-admin');
-      if (!oracoes.length) {
-        el.innerHTML = '<div class="bg-white border border-slate-200 rounded-2xl p-6 text-center text-slate-500 text-sm">Nenhum pedido de oração ainda.</div>';
-        return;
-      }
-      el.innerHTML = oracoes.map(o => `
-        <div class="bg-white border border-slate-200 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div>
-            <div class="text-xs text-slate-500">${o.anonimo ? 'Anônimo' : escapeHtml(o.nome || 'Sem nome')}</div>
-            <p class="text-sm text-slate-800 mt-1">${escapeHtml(o.pedido || '')}</p>
-          </div>
-          <div class="flex gap-2 shrink-0">
-            <button type="button" onclick="marcarOracao('${o.id}', ${!o.lido})" class="text-xs px-3 py-1.5 rounded-lg ${o.lido ? 'bg-emerald-50 text-emerald-700' : 'bg-navy text-white'}">
-              ${o.lido ? 'Orado' : 'Marcar Orado'}
-            </button>
-            <button type="button" onclick="excluirDoc('pedidos_oracao','${o.id}')" class="text-xs px-2.5 py-1.5 rounded-lg border border-red-200 text-red-600">Excluir</button>
-          </div>
-        </div>
-      `).join('');
-    }
-
-    function atualizarStats() {
-      document.getElementById('stat-jovens').textContent = jovens.length;
-      const sumidos = jovens.filter(j => j.sumido);
-      document.getElementById('stat-sumidos').textContent = sumidos.length;
-      document.getElementById('stat-eventos').textContent = eventos.length;
-      document.getElementById('stat-oracoes').textContent = oracoes.filter(o => !o.lido).length;
-
-      const dash = document.getElementById('lista-sumidos-dash');
-      if (!sumidos.length) {
-        dash.innerHTML = 'Nenhum jovem marcado como sumido.';
-      } else {
-        dash.innerHTML = sumidos.map(j => {
-          const wpp = limparFone(j.whatsapp);
-          return `<div class="flex items-center justify-between bg-amber-50 px-3 py-2 rounded-xl">
-            <span class="font-medium text-amber-900">${escapeHtml(j.nome || '')} (${escapeHtml(j.faixa || '')})</span>
-            ${wpp ? `<a target="_blank" rel="noopener noreferrer" href="https://wa.me/55${wpp}?text=${encodeURIComponent('Oi ' + (j.nome || '') + ', sentimos sua falta no You!')}" class="text-xs font-semibold text-emerald-700 underline">Chamar no WhatsApp</a>` : ''}
-          </div>`;
-        }).join('');
-      }
-    }
-
-    onAuthStateChanged(auth, (user) => {
-      const loginEl = document.getElementById('tela-login');
-      const painelEl = document.getElementById('painel-lider');
-      if (user) {
-        loginEl.classList.add('hidden');
-        painelEl.classList.remove('hidden');
-        document.getElementById('lider-email-ativo').textContent = `Conectado como ${user.email}`;
-        if (!unsubJovens) {
-          unsubJovens = onSnapshot(collection(db, 'jovens'), (snap) => {
-            jovens = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-            renderJovens();
-            atualizarStats();
-          }, (err) => console.error('jovens:', err));
-        }
-        if (!unsubOracoes) {
-          unsubOracoes = onSnapshot(collection(db, 'pedidos_oracao'), (snap) => {
-            oracoes = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-            renderOracoes();
-            atualizarStats();
-          }, (err) => console.error('oracoes:', err));
-        }
-      } else {
-        loginEl.classList.remove('hidden');
-        painelEl.classList.add('hidden');
-        if (unsubJovens) { unsubJovens(); unsubJovens = null; }
-        if (unsubOracoes) { unsubOracoes(); unsubOracoes = null; }
-        jovens = []; oracoes = [];
-      }
-    });
-
-    document.getElementById('form-login').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const erroEl = document.getElementById('login-erro');
-      erroEl.classList.add('hidden');
-      try {
-        await signInWithEmailAndPassword(auth, document.getElementById('login-email').value.trim(), document.getElementById('login-senha').value);
-      } catch {
-        erroEl.textContent = 'E-mail ou senha inválidos. Verifique seu cadastro no Firebase Authentication.';
-        erroEl.classList.remove('hidden');
-      }
-    });
-
-    window.fazerLogout = () => signOut(auth);
-
-    function resetModalJovem(modo) {
-      document.getElementById('form-jovem').reset();
-      document.getElementById('jv-id').value = '';
-      document.getElementById('jv-modo').value = modo;
-      fotoBase64Atual = '';
-      const prev = document.getElementById('jv-foto-preview');
-      prev.src = '';
-      prev.classList.add('hidden');
-      document.getElementById('jv-faixa-preview').textContent = 'Faixa automática: informe a data de nascimento';
-      document.getElementById('jv-campos-lider').classList.toggle('hidden', modo !== 'admin');
-    }
-
-    window.abrirModalCadastroJovem = () => {
-      resetModalJovem('publico');
-      document.getElementById('modal-jovem-titulo').textContent = 'Cadastro do Jovem';
-      document.getElementById('modal-jovem').classList.remove('hidden');
-    };
-
-    window.abrirModalJovemAdmin = () => {
-      resetModalJovem('admin');
-      document.getElementById('modal-jovem-titulo').textContent = 'Novo Jovem';
-      document.getElementById('modal-jovem').classList.remove('hidden');
-    };
-
-    window.fecharModalJovem = () => document.getElementById('modal-jovem').classList.add('hidden');
-
-    window.editarJovemPorId = (id) => {
-      const j = jovens.find(item => item.id === id);
-      if (!j) return;
-      resetModalJovem('admin');
-      document.getElementById('jv-id').value = j.id;
-      document.getElementById('jv-nome').value = j.nome || '';
-      document.getElementById('jv-nasc').value = j.nascimento || '';
-      document.getElementById('jv-whatsapp').value = j.whatsapp || '';
-      document.getElementById('jv-nome-pai').value = j.nomePai || '';
-      document.getElementById('jv-whatsapp-pai').value = j.whatsappPai || '';
-      document.getElementById('jv-notas').value = j.notas || '';
-      document.getElementById('jv-sumido').checked = !!j.sumido;
-      if (j.fotoBase64) {
-        fotoBase64Atual = j.fotoBase64;
-        const prev = document.getElementById('jv-foto-preview');
-        prev.src = j.fotoBase64;
-        prev.classList.remove('hidden');
-      }
-      atualizarFaixaPreview();
-      document.getElementById('modal-jovem-titulo').textContent = 'Editar Jovem';
-      document.getElementById('modal-jovem').classList.remove('hidden');
-    };
-
-    async function sincronizarAniversariante(docId, nome, nascimento) {
-      if (!nascimento || !nascimento.includes('-')) return;
-      const [, mes, dia] = nascimento.split('-').map(Number);
-      await setDoc(doc(db, 'aniversariantes_mes', docId), { nome, mes, dia }, { merge: true });
-    }
-
-    document.getElementById('form-jovem').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      if (salvandoJovem) return;
-      salvandoJovem = true;
-
-      const btnSubmit = e.target.querySelector('button[type="submit"]');
-      const textoOriginal = btnSubmit ? btnSubmit.textContent : 'Salvar';
-      if (btnSubmit) {
-        btnSubmit.disabled = true;
-        btnSubmit.textContent = 'Salvando...';
-      }
-
-      try {
-        const id = document.getElementById('jv-id').value;
-        const modo = document.getElementById('jv-modo').value;
-        const nascimento = document.getElementById('jv-nasc').value;
-        const { faixa } = calcularFaixaPorNascimento(nascimento);
-        const nome = document.getElementById('jv-nome').value.trim();
-
-        const payload = {
-          nome,
-          nascimento,
-          faixa,
-          whatsapp: document.getElementById('jv-whatsapp').value.trim(),
-          nomePai: document.getElementById('jv-nome-pai').value.trim(),
-          whatsappPai: document.getElementById('jv-whatsapp-pai').value.trim(),
-          fotoBase64: fotoBase64Atual || '',
-          notas: modo === 'admin' ? document.getElementById('jv-notas').value.trim() : '',
-          sumido: modo === 'admin' ? document.getElementById('jv-sumido').checked : false
-        };
-
-        if (id) {
-          await updateDoc(doc(db, 'jovens', id), payload);
-          sincronizarAniversariante(id, nome, nascimento).catch(() => {});
-        } else {
-          const ref = await addDoc(collection(db, 'jovens'), { ...payload, criadoEm: serverTimestamp() });
-          sincronizarAniversariante(ref.id, nome, nascimento).catch(() => {});
-        }
-
-        fecharModalJovem();
-        if (modo === 'publico') {
-          mostrarAvisoSistema('Cadastro enviado com sucesso!');
-          setTimeout(() => mostrarAvisoSistema(''), 4000);
-        }
-      } catch (err) {
-        console.error('Erro ao salvar jovem:', err);
-        mostrarAvisoSistema('Não foi possível salvar: ' + (err.message || 'verifique as regras do Firestore e tente novamente.'));
-      } finally {
-        salvandoJovem = false;
-        if (btnSubmit) {
-          btnSubmit.disabled = false;
-          btnSubmit.textContent = textoOriginal;
-        }
-      }
-    });
-
-    window.alternarSumido = (id, status) => updateDoc(doc(db, 'jovens', id), { sumido: status });
-    window.marcarOracao = (id, lido) => updateDoc(doc(db, 'pedidos_oracao', id), { lido });
-    window.excluirDoc = async (col, id) => {
-      if (confirm('Deseja realmente excluir este item?')) {
-        await deleteDoc(doc(db, col, id));
-        if (col === 'jovens') await deleteDoc(doc(db, 'aniversariantes_mes', id)).catch(() => {});
-      }
-    };
-
-    document.getElementById('form-evento').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      await addDoc(collection(db, 'eventos'), {
-        titulo: document.getElementById('ev-titulo').value.trim(),
-        data: document.getElementById('ev-data').value,
-        hora: document.getElementById('ev-hora').value,
-        local: document.getElementById('ev-local').value.trim(),
-        faixa: document.getElementById('ev-faixa').value,
-        link: document.getElementById('ev-link').value.trim(),
-        descricao: document.getElementById('ev-desc').value.trim(),
-        criadoEm: serverTimestamp()
-      });
-      e.target.reset();
-    });
-
-    document.getElementById('form-aviso').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      await addDoc(collection(db, 'avisos'), {
-        titulo: document.getElementById('av-titulo').value.trim(),
-        faixa: document.getElementById('av-faixa').value,
-        link: document.getElementById('av-link').value.trim(),
-        mensagem: document.getElementById('av-mensagem').value.trim(),
-        criadoEm: serverTimestamp()
-      });
-      e.target.reset();
-    });
-
-    window.abrirModalOracao = () => document.getElementById('modal-oracao').classList.remove('hidden');
-    window.fecharModalOracao = () => document.getElementById('modal-oracao').classList.add('hidden');
-    document.getElementById('form-oracao').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      await addDoc(collection(db, 'pedidos_oracao'), {
-        nome: document.getElementById('or-nome').value.trim(),
-        pedido: document.getElementById('or-pedido').value.trim(),
-        anonimo: document.getElementById('or-anonimo').checked,
-        lido: false,
-        criadoEm: serverTimestamp()
-      });
-      e.target.reset();
-      fecharModalOracao();
-      mostrarAvisoSistema('Pedido enviado com carinho para a liderança!');
-      setTimeout(() => mostrarAvisoSistema(''), 4000);
-    });
-  </script>
-</body>
-</html>
+      const iso = document.getElementById('jv-nasc').
