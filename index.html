@@ -20,10 +20,9 @@
 </head>
 <body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
 
-  <!-- HEADER -->
   <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
     <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-4">
-      <button onclick="mostrarArea('publica')" class="flex items-center gap-3 text-left">
+      <button type="button" onclick="mostrarArea('publica')" class="flex items-center gap-3 text-left">
         <img src="./logo.png" alt="Ministério You | Igreja Batista Geração" class="h-10 w-auto object-contain" />
         <div class="hidden sm:block leading-tight">
           <div class="font-bold text-navy text-sm">Ministério You</div>
@@ -32,11 +31,11 @@
       </button>
 
       <div class="flex items-center gap-2">
-        <button id="btn-nav-publica" onclick="mostrarArea('publica')"
+        <button type="button" onclick="mostrarArea('publica')"
           class="px-3 py-1.5 rounded-lg text-sm font-medium text-navy bg-slate-100 hover:bg-slate-200 transition">
           Área dos Jovens
         </button>
-        <button id="btn-nav-lider" onclick="mostrarArea('lider')"
+        <button type="button" onclick="mostrarArea('lider')"
           class="px-3 py-1.5 rounded-lg text-sm font-medium bg-navy text-white hover:bg-navy-light transition">
           Área dos Líderes
         </button>
@@ -44,12 +43,8 @@
     </div>
   </header>
 
-  <!-- CONTEÚDO PRINCIPAL -->
   <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-6">
-
-    <!-- ==================== ÁREA PÚBLICA ==================== -->
     <section id="area-publica" class="space-y-8">
-      <!-- Banner -->
       <div class="bg-navy text-white rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
           <h1 class="text-2xl sm:text-3xl font-bold">Bem-vindo ao Ministério You</h1>
@@ -57,47 +52,39 @@
             Agenda, avisos e comunhão para adolescentes de 13–15 e 16–18 anos.
           </p>
         </div>
-        <button onclick="abrirModalOracao()"
+        <button type="button" onclick="abrirModalOracao()"
           class="bg-white text-navy font-semibold px-4 py-2.5 rounded-xl text-sm hover:bg-slate-100 transition shrink-0">
-          🙏 Enviar Pedido de Oração
+          Enviar Pedido de Oração
         </button>
       </div>
 
-      <!-- Grid: Agenda + Avisos -->
+      <div id="aviso-sistema" class="hidden bg-amber-50 border border-amber-200 text-amber-900 text-sm px-4 py-3 rounded-xl"></div>
+
       <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <!-- AGENDA -->
         <div class="lg:col-span-2 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <h2 class="text-xl font-bold text-navy">Agenda de Eventos</h2>
             <div class="flex gap-1.5 text-xs font-medium">
-              <button onclick="filtrarEventos('Todos')" class="filtro-ev px-3 py-1.5 rounded-full bg-navy text-white" data-faixa="Todos">Todos</button>
-              <button onclick="filtrarEventos('13-15')" class="filtro-ev px-3 py-1.5 rounded-full bg-white border border-slate-200 text-slate-600" data-faixa="13-15">13–15</button>
-              <button onclick="filtrarEventos('16-18')" class="filtro-ev px-3 py-1.5 rounded-full bg-white border border-slate-200 text-slate-600" data-faixa="16-18">16–18</button>
+              <button type="button" onclick="filtrarEventos('Todos')" class="filtro-ev px-3 py-1.5 rounded-full bg-navy text-white" data-faixa="Todos">Todos</button>
+              <button type="button" onclick="filtrarEventos('13-15')" class="filtro-ev px-3 py-1.5 rounded-full bg-white border border-slate-200 text-slate-600" data-faixa="13-15">13–15</button>
+              <button type="button" onclick="filtrarEventos('16-18')" class="filtro-ev px-3 py-1.5 rounded-full bg-white border border-slate-200 text-slate-600" data-faixa="16-18">16–18</button>
             </div>
           </div>
           <div id="lista-eventos-publica" class="space-y-3">
-            <div class="bg-white border border-slate-200 rounded-2xl p-6 text-center text-slate-500 text-sm">
-              Carregando agenda...
-            </div>
+            <div class="bg-white border border-slate-200 rounded-2xl p-6 text-center text-slate-500 text-sm">Carregando agenda...</div>
           </div>
         </div>
 
-        <!-- AVISOS -->
         <div class="space-y-4">
           <h2 class="text-xl font-bold text-navy">Avisos Importantes</h2>
           <div id="lista-avisos-publica" class="space-y-3">
-            <div class="bg-white border border-slate-200 rounded-2xl p-6 text-center text-slate-500 text-sm">
-              Carregando avisos...
-            </div>
+            <div class="bg-white border border-slate-200 rounded-2xl p-6 text-center text-slate-500 text-sm">Carregando avisos...</div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== ÁREA DOS LÍDERES ==================== -->
     <section id="area-lider" class="hidden">
-
-      <!-- TELA DE LOGIN -->
       <div id="tela-login" class="max-w-md mx-auto bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-sm mt-6">
         <div class="flex flex-col items-center text-center mb-6">
           <img src="./logo.png" alt="Ministério You | Igreja Batista Geração" class="h-14 w-auto object-contain mb-4" />
@@ -119,35 +106,31 @@
               class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-navy" />
           </div>
           <div id="login-erro" class="hidden bg-red-50 text-red-700 text-sm px-3.5 py-2.5 rounded-xl border border-red-200"></div>
-          <button id="btn-login-submit" type="submit"
-            class="w-full bg-navy text-white font-semibold py-2.5 rounded-xl hover:bg-navy-light transition">
+          <button type="submit" class="w-full bg-navy text-white font-semibold py-2.5 rounded-xl hover:bg-navy-light transition">
             Entrar no Painel
           </button>
         </form>
       </div>
 
-      <!-- PAINEL LOGADO -->
       <div id="painel-lider" class="hidden space-y-6">
         <div class="flex flex-wrap items-center justify-between gap-3 bg-white border border-slate-200 rounded-2xl p-4">
           <div>
             <h2 class="text-lg font-bold text-navy">Painel de Liderança</h2>
             <p id="lider-email-ativo" class="text-xs text-slate-500"></p>
           </div>
-          <button onclick="fazerLogout()"
+          <button type="button" onclick="fazerLogout()"
             class="px-3.5 py-2 rounded-xl border border-slate-300 text-sm font-medium text-slate-700 hover:bg-slate-100 transition">
             Sair
           </button>
         </div>
 
-        <!-- ABAS DO PAINEL -->
         <div class="flex flex-wrap gap-2 border-b border-slate-200 pb-3">
-          <button onclick="mostrarAbaLider('dashboard')" class="aba-lider px-4 py-2 rounded-xl text-sm font-semibold bg-navy text-white" data-aba="dashboard">Dashboard</button>
-          <button onclick="mostrarAbaLider('jovens')" class="aba-lider px-4 py-2 rounded-xl text-sm font-semibold bg-white border border-slate-200 text-slate-600" data-aba="jovens">Jovens</button>
-          <button onclick="mostrarAbaLider('agenda')" class="aba-lider px-4 py-2 rounded-xl text-sm font-semibold bg-white border border-slate-200 text-slate-600" data-aba="agenda">Eventos & Avisos</button>
-          <button onclick="mostrarAbaLider('oracao')" class="aba-lider px-4 py-2 rounded-xl text-sm font-semibold bg-white border border-slate-200 text-slate-600" data-aba="oracao">Pedidos de Oração</button>
+          <button type="button" onclick="mostrarAbaLider('dashboard')" class="aba-lider px-4 py-2 rounded-xl text-sm font-semibold bg-navy text-white" data-aba="dashboard">Dashboard</button>
+          <button type="button" onclick="mostrarAbaLider('jovens')" class="aba-lider px-4 py-2 rounded-xl text-sm font-semibold bg-white border border-slate-200 text-slate-600" data-aba="jovens">Jovens</button>
+          <button type="button" onclick="mostrarAbaLider('agenda')" class="aba-lider px-4 py-2 rounded-xl text-sm font-semibold bg-white border border-slate-200 text-slate-600" data-aba="agenda">Eventos & Avisos</button>
+          <button type="button" onclick="mostrarAbaLider('oracao')" class="aba-lider px-4 py-2 rounded-xl text-sm font-semibold bg-white border border-slate-200 text-slate-600" data-aba="oracao">Pedidos de Oração</button>
         </div>
 
-        <!-- ABA: DASHBOARD -->
         <div id="aba-dashboard" class="space-y-6">
           <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
             <div class="bg-white border border-slate-200 rounded-2xl p-4">
@@ -174,16 +157,15 @@
           </div>
         </div>
 
-        <!-- ABA: JOVENS -->
         <div id="aba-jovens" class="hidden space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-3">
             <div class="flex flex-wrap gap-1.5 text-xs font-medium">
-              <button onclick="filtrarJovens('Todos')" class="filtro-jv px-3 py-1.5 rounded-full bg-navy text-white" data-filtro="Todos">Todos</button>
-              <button onclick="filtrarJovens('13-15')" class="filtro-jv px-3 py-1.5 rounded-full bg-white border border-slate-200 text-slate-600" data-filtro="13-15">13–15</button>
-              <button onclick="filtrarJovens('16-18')" class="filtro-jv px-3 py-1.5 rounded-full bg-white border border-slate-200 text-slate-600" data-filtro="16-18">16–18</button>
-              <button onclick="filtrarJovens('Sumidos')" class="filtro-jv px-3 py-1.5 rounded-full bg-white border border-slate-200 text-slate-600" data-filtro="Sumidos">Sumidos</button>
+              <button type="button" onclick="filtrarJovens('Todos')" class="filtro-jv px-3 py-1.5 rounded-full bg-navy text-white" data-filtro="Todos">Todos</button>
+              <button type="button" onclick="filtrarJovens('13-15')" class="filtro-jv px-3 py-1.5 rounded-full bg-white border border-slate-200 text-slate-600" data-filtro="13-15">13–15</button>
+              <button type="button" onclick="filtrarJovens('16-18')" class="filtro-jv px-3 py-1.5 rounded-full bg-white border border-slate-200 text-slate-600" data-filtro="16-18">16–18</button>
+              <button type="button" onclick="filtrarJovens('Sumidos')" class="filtro-jv px-3 py-1.5 rounded-full bg-white border border-slate-200 text-slate-600" data-filtro="Sumidos">Sumidos</button>
             </div>
-            <button onclick="abrirModalJovem()"
+            <button type="button" onclick="abrirModalJovem()"
               class="bg-navy text-white text-sm font-semibold px-4 py-2 rounded-xl hover:bg-navy-light transition">
               + Novo Jovem
             </button>
@@ -191,9 +173,7 @@
           <div id="lista-jovens" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
         </div>
 
-        <!-- ABA: EVENTOS & AVISOS -->
         <div id="aba-agenda" class="hidden grid grid-cols-1 lg:grid-cols-2 gap-6">
-          <!-- Form Evento -->
           <div class="bg-white border border-slate-200 rounded-2xl p-5 space-y-4">
             <h3 class="font-bold text-navy">Novo Evento</h3>
             <form id="form-evento" class="space-y-3">
@@ -216,7 +196,6 @@
             <div id="lista-eventos-admin" class="space-y-2 pt-2 border-t border-slate-100"></div>
           </div>
 
-          <!-- Form Aviso -->
           <div class="bg-white border border-slate-200 rounded-2xl p-5 space-y-4">
             <h3 class="font-bold text-navy">Novo Aviso</h3>
             <form id="form-aviso" class="space-y-3">
@@ -233,21 +212,18 @@
           </div>
         </div>
 
-        <!-- ABA: PEDIDOS DE ORAÇÃO -->
         <div id="aba-oracao" class="hidden space-y-3">
           <div id="lista-oracoes-admin" class="space-y-3"></div>
         </div>
-
       </div>
     </section>
   </main>
 
-  <!-- MODAL JOVEM -->
   <div id="modal-jovem" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-lg w-full p-6 max-h-[90vh] overflow-y-auto">
       <div class="flex items-center justify-between mb-4">
         <h3 id="modal-jovem-titulo" class="text-lg font-bold text-navy">Novo Jovem</h3>
-        <button onclick="fecharModalJovem()" class="text-slate-400 hover:text-slate-600 text-xl">&times;</button>
+        <button type="button" onclick="fecharModalJovem()" class="text-slate-400 hover:text-slate-600 text-xl">&times;</button>
       </div>
       <form id="form-jovem" class="space-y-3">
         <input id="jv-id" type="hidden" />
@@ -284,13 +260,472 @@
     </div>
   </div>
 
-  <!-- MODAL ORAÇÃO -->
   <div id="modal-oracao" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-md w-full p-6">
       <div class="flex items-center justify-between mb-4">
         <h3 class="text-lg font-bold text-navy">Pedido de Oração</h3>
-        <button onclick="fecharModalOracao()" class="text-slate-400 hover:text-slate-600 text-xl">&times;</button>
+        <button type="button" onclick="fecharModalOracao()" class="text-slate-400 hover:text-slate-600 text-xl">&times;</button>
       </div>
       <form id="form-oracao" class="space-y-3">
         <input id="or-nome" type="text" placeholder="Seu nome (opcional se anônimo)" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
-        <select
+        <select id="or-faixa" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
+          <option value="13-15">13–15 anos</option>
+          <option value="16-18">16–18 anos</option>
+        </select>
+        <textarea id="or-pedido" rows="3" required placeholder="Como podemos orar por você?" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"></textarea>
+        <label class="flex items-center gap-2 text-sm text-slate-600">
+          <input id="or-anonimo" type="checkbox" class="rounded border-slate-300" />
+          Enviar como anônimo
+        </label>
+        <button type="submit" class="w-full bg-navy text-white font-semibold py-2.5 rounded-xl text-sm hover:bg-navy-light transition">Enviar para a Liderança</button>
+      </form>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import {
+      getFirestore, collection, addDoc, updateDoc, deleteDoc, doc, onSnapshot, serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyD8vVsKvw-CaeWRZOCNO6WHN0j1m2wnQjM",
+      authDomain: "ministerio-you-ibg.firebaseapp.com",
+      projectId: "ministerio-you-ibg",
+      storageBucket: "ministerio-you-ibg.firebasestorage.app",
+      messagingSenderId: "976539650645",
+      appId: "1:976539650645:web:104f79d21a4dbb977f62dc",
+      measurementId: "G-L4GL2NFJEE"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    let eventos = [];
+    let avisos = [];
+    let jovens = [];
+    let oracoes = [];
+    let filtroEv = 'Todos';
+    let filtroJv = 'Todos';
+    let unsubJovens = null;
+    let unsubOracoes = null;
+
+    const escapeHtml = (str = '') => String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+
+    const limparFone = (f) => (f || '').replace(/\D/g, '');
+    const formatarDataBR = (iso) => {
+      if (!iso || !iso.includes('-')) return iso || '';
+      const [y, m, d] = iso.split('-');
+      return `${d}/${m}/${y}`;
+    };
+    const isAniversarianteMes = (iso) => {
+      if (!iso || !iso.includes('-')) return false;
+      return parseInt(iso.split('-')[1], 10) === (new Date().getMonth() + 1);
+    };
+
+    function mostrarAvisoSistema(msg) {
+      const el = document.getElementById('aviso-sistema');
+      if (!msg) { el.classList.add('hidden'); return; }
+      el.textContent = msg;
+      el.classList.remove('hidden');
+    }
+
+    window.mostrarArea = (area) => {
+      document.getElementById('area-publica').classList.toggle('hidden', area !== 'publica');
+      document.getElementById('area-lider').classList.toggle('hidden', area !== 'lider');
+    };
+
+    window.mostrarAbaLider = (aba) => {
+      ['dashboard', 'jovens', 'agenda', 'oracao'].forEach(a => {
+        document.getElementById(`aba-${a}`).classList.toggle('hidden', a !== aba);
+      });
+      document.querySelectorAll('.aba-lider').forEach(btn => {
+        const ativo = btn.dataset.aba === aba;
+        btn.className = ativo
+          ? 'aba-lider px-4 py-2 rounded-xl text-sm font-semibold bg-navy text-white'
+          : 'aba-lider px-4 py-2 rounded-xl text-sm font-semibold bg-white border border-slate-200 text-slate-600';
+      });
+    };
+
+    window.abrirGoogleAgendaPorId = (id) => {
+      const ev = eventos.find(e => e.id === id);
+      if (!ev) return;
+      const dt = (ev.data || '').replace(/-/g, '');
+      const [hh = '19', mm = '00'] = (ev.hora || '19:00').split(':');
+      const start = `${dt}T${hh}${mm}00`;
+      const endH = String(Math.min(23, parseInt(hh, 10) + 2)).padStart(2, '0');
+      const end = `${dt}T${endH}${mm}00`;
+      const url = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(ev.titulo || '')}&dates=${start}/${end}&details=${encodeURIComponent(ev.descricao || '')}&location=${encodeURIComponent(ev.local || '')}`;
+      window.open(url, '_blank', 'noopener,noreferrer');
+    };
+
+    window.baixarICSPorId = (id) => {
+      const ev = eventos.find(e => e.id === id);
+      if (!ev) return;
+      const dt = (ev.data || '').replace(/-/g, '');
+      const hr = (ev.hora || '19:00').replace(':', '');
+      const ics = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'BEGIN:VEVENT',
+        `SUMMARY:${(ev.titulo || 'Evento').replace(/\r?\n/g, ' ')}`,
+        `DTSTART:${dt}T${hr}00`,
+        `LOCATION:${(ev.local || '').replace(/\r?\n/g, ' ')}`,
+        `DESCRIPTION:${(ev.descricao || '').replace(/\r?\n/g, ' ')}`,
+        'END:VEVENT',
+        'END:VCALENDAR'
+      ].join('\r\n');
+      const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `${(ev.titulo || 'evento').replace(/\s+/g, '_')}.ics`;
+      a.click();
+    };
+
+    window.copiarAvisoPorId = (id) => {
+      const av = avisos.find(a => a.id === id);
+      if (!av) return;
+      const texto = `📢 *${av.titulo}* (${av.faixa})\n\n${av.mensagem}\n\n— Ministério You | Igreja Batista Geração`;
+      navigator.clipboard?.writeText(texto).then(() => alert('Aviso copiado!'));
+    };
+
+    onSnapshot(collection(db, 'eventos'), (snap) => {
+      eventos = snap.docs
+        .map(d => ({ id: d.id, ...d.data() }))
+        .sort((a, b) => (a.data || '').localeCompare(b.data || ''));
+      renderEventos();
+      atualizarStats();
+      mostrarAvisoSistema('');
+    }, (err) => {
+      console.error('eventos:', err);
+      mostrarAvisoSistema('Não foi possível carregar a agenda (verifique as regras do Firestore para eventos).');
+      renderEventos();
+    });
+
+    onSnapshot(collection(db, 'avisos'), (snap) => {
+      avisos = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      renderAvisos();
+    }, (err) => {
+      console.error('avisos:', err);
+      renderAvisos();
+    });
+
+    window.filtrarEventos = (faixa) => {
+      filtroEv = faixa;
+      document.querySelectorAll('.filtro-ev').forEach(btn => {
+        const ativo = btn.dataset.faixa === faixa;
+        btn.className = ativo
+          ? 'filtro-ev px-3 py-1.5 rounded-full bg-navy text-white'
+          : 'filtro-ev px-3 py-1.5 rounded-full bg-white border border-slate-200 text-slate-600';
+      });
+      renderEventos();
+    };
+
+    window.filtrarJovens = (filtro) => {
+      filtroJv = filtro;
+      document.querySelectorAll('.filtro-jv').forEach(btn => {
+        const ativo = btn.dataset.filtro === filtro;
+        btn.className = ativo
+          ? 'filtro-jv px-3 py-1.5 rounded-full bg-navy text-white'
+          : 'filtro-jv px-3 py-1.5 rounded-full bg-white border border-slate-200 text-slate-600';
+      });
+      renderJovens();
+    };
+
+    function renderEventos() {
+      const lista = filtroEv === 'Todos' ? eventos : eventos.filter(e => e.faixa === filtroEv || e.faixa === 'Todos');
+      const el = document.getElementById('lista-eventos-publica');
+      if (!lista.length) {
+        el.innerHTML = '<div class="bg-white border border-slate-200 rounded-2xl p-6 text-center text-slate-500 text-sm">Nenhum evento cadastrado ainda.</div>';
+      } else {
+        el.innerHTML = lista.map(ev => `
+          <div class="bg-white border border-slate-200 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-navy">${escapeHtml(ev.faixa || 'Todos')}</span>
+                <span class="text-xs text-slate-500">${escapeHtml(formatarDataBR(ev.data))} • ${escapeHtml(ev.hora || '')}</span>
+              </div>
+              <h3 class="font-bold text-navy mt-1">${escapeHtml(ev.titulo || '')}</h3>
+              <p class="text-xs text-slate-500">${escapeHtml(ev.local || '')}${ev.descricao ? ' — ' + escapeHtml(ev.descricao) : ''}</p>
+            </div>
+            <div class="flex gap-2 shrink-0">
+              <button type="button" onclick="abrirGoogleAgendaPorId('${ev.id}')" class="px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-medium hover:bg-slate-50">Google</button>
+              <button type="button" onclick="baixarICSPorId('${ev.id}')" class="px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-medium hover:bg-slate-50">Apple (.ics)</button>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      const admin = document.getElementById('lista-eventos-admin');
+      if (admin) {
+        admin.innerHTML = eventos.map(ev => `
+          <div class="flex items-center justify-between text-sm bg-slate-50 px-3 py-2 rounded-xl">
+            <span><strong>${escapeHtml(ev.titulo || '')}</strong> (${escapeHtml(formatarDataBR(ev.data))})</span>
+            <button type="button" onclick="excluirDoc('eventos','${ev.id}')" class="text-red-600 text-xs font-medium">Excluir</button>
+          </div>
+        `).join('');
+      }
+    }
+
+    function renderAvisos() {
+      const el = document.getElementById('lista-avisos-publica');
+      if (!avisos.length) {
+        el.innerHTML = '<div class="bg-white border border-slate-200 rounded-2xl p-6 text-center text-slate-500 text-sm">Nenhum aviso publicado ainda.</div>';
+      } else {
+        el.innerHTML = avisos.map(av => `
+          <div class="bg-white border border-slate-200 rounded-2xl p-4 space-y-2">
+            <span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-navy">${escapeHtml(av.faixa || 'Todos')}</span>
+            <h3 class="font-bold text-navy text-sm">${escapeHtml(av.titulo || '')}</h3>
+            <p class="text-sm text-slate-600 whitespace-pre-line">${escapeHtml(av.mensagem || '')}</p>
+            <button type="button" onclick="copiarAvisoPorId('${av.id}')" class="text-xs font-semibold text-emerald-700 hover:underline">Copiar para WhatsApp</button>
+          </div>
+        `).join('');
+      }
+
+      const admin = document.getElementById('lista-avisos-admin');
+      if (admin) {
+        admin.innerHTML = avisos.map(av => `
+          <div class="flex items-center justify-between text-sm bg-slate-50 px-3 py-2 rounded-xl">
+            <span><strong>${escapeHtml(av.titulo || '')}</strong></span>
+            <button type="button" onclick="excluirDoc('avisos','${av.id}')" class="text-red-600 text-xs font-medium">Excluir</button>
+          </div>
+        `).join('');
+      }
+    }
+
+    function renderJovens() {
+      const el = document.getElementById('lista-jovens');
+      let lista = jovens;
+      if (filtroJv === 'Sumidos') lista = jovens.filter(j => j.sumido);
+      else if (filtroJv !== 'Todos') lista = jovens.filter(j => j.faixa === filtroJv);
+
+      if (!lista.length) {
+        el.innerHTML = '<div class="col-span-full bg-white border border-slate-200 rounded-2xl p-6 text-center text-slate-500 text-sm">Nenhum jovem encontrado neste filtro.</div>';
+        return;
+      }
+
+      el.innerHTML = lista.map(j => {
+        const wpp = limparFone(j.whatsapp);
+        const wppPai = limparFone(j.whatsappPai);
+        const aniv = isAniversarianteMes(j.nascimento) ? '<span class="text-xs px-2 py-0.5 rounded-full bg-pink-100 text-pink-700 font-semibold">Aniversariante</span>' : '';
+        const sum = j.sumido ? '<span class="text-xs px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 font-semibold">Sumido</span>' : '';
+        return `
+          <div class="bg-white border border-slate-200 rounded-2xl p-4 space-y-3">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <h4 class="font-bold text-navy">${escapeHtml(j.nome || '')}</h4>
+                <div class="flex flex-wrap gap-1.5 mt-1">
+                  <span class="text-xs px-2 py-0.5 rounded-full bg-slate-100 text-slate-700">${escapeHtml(j.faixa || '13-15')}</span>
+                  ${aniv}${sum}
+                </div>
+                ${j.nomePai ? `<p class="text-xs text-slate-500 mt-1">Responsável: ${escapeHtml(j.nomePai)}</p>` : ''}
+                ${j.notas ? `<p class="text-xs text-slate-600 mt-1 italic">${escapeHtml(j.notas)}</p>` : ''}
+              </div>
+              <div class="flex gap-1">
+                <button type="button" onclick="editarJovemPorId('${j.id}')" class="text-xs px-2 py-1 rounded border border-slate-200">Editar</button>
+                <button type="button" onclick="excluirDoc('jovens','${j.id}')" class="text-xs px-2 py-1 rounded border border-red-200 text-red-600">Excluir</button>
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              ${wpp ? `<a target="_blank" rel="noopener noreferrer" href="https://wa.me/55${wpp}?text=${encodeURIComponent('Oi ' + (j.nome || '') + ', tudo bem? Sentimos sua falta no You!')}" class="text-xs px-3 py-1.5 rounded-lg bg-emerald-600 text-white font-medium">WhatsApp Jovem</a>` : ''}
+              ${wppPai ? `<a target="_blank" rel="noopener noreferrer" href="https://wa.me/55${wppPai}" class="text-xs px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 font-medium">WhatsApp Pai/Mãe</a>` : ''}
+              <button type="button" onclick="alternarSumido('${j.id}', ${!j.sumido})" class="text-xs px-3 py-1.5 rounded-lg border border-amber-300 text-amber-800 font-medium">
+                ${j.sumido ? 'Marcar Ativo' : 'Marcar Sumido'}
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderOracoes() {
+      const el = document.getElementById('lista-oracoes-admin');
+      if (!oracoes.length) {
+        el.innerHTML = '<div class="bg-white border border-slate-200 rounded-2xl p-6 text-center text-slate-500 text-sm">Nenhum pedido de oração ainda.</div>';
+        return;
+      }
+      el.innerHTML = oracoes.map(o => `
+        <div class="bg-white border border-slate-200 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <div class="text-xs text-slate-500">${o.anonimo ? 'Anônimo' : escapeHtml(o.nome || 'Sem nome')} • ${escapeHtml(o.faixa || '')}</div>
+            <p class="text-sm text-slate-800 mt-1">${escapeHtml(o.pedido || '')}</p>
+          </div>
+          <div class="flex gap-2 shrink-0">
+            <button type="button" onclick="marcarOracao('${o.id}', ${!o.lido})" class="text-xs px-3 py-1.5 rounded-lg ${o.lido ? 'bg-emerald-50 text-emerald-700' : 'bg-navy text-white'}">
+              ${o.lido ? 'Orado' : 'Marcar Orado'}
+            </button>
+            <button type="button" onclick="excluirDoc('pedidos_oracao','${o.id}')" class="text-xs px-2.5 py-1.5 rounded-lg border border-red-200 text-red-600">Excluir</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function atualizarStats() {
+      document.getElementById('stat-jovens').textContent = jovens.length;
+      const sumidos = jovens.filter(j => j.sumido);
+      document.getElementById('stat-sumidos').textContent = sumidos.length;
+      document.getElementById('stat-eventos').textContent = eventos.length;
+      document.getElementById('stat-oracoes').textContent = oracoes.filter(o => !o.lido).length;
+
+      const dash = document.getElementById('lista-sumidos-dash');
+      if (!sumidos.length) {
+        dash.innerHTML = 'Nenhum jovem marcado como sumido.';
+      } else {
+        dash.innerHTML = sumidos.map(j => {
+          const wpp = limparFone(j.whatsapp);
+          return `<div class="flex items-center justify-between bg-amber-50 px-3 py-2 rounded-xl">
+            <span class="font-medium text-amber-900">${escapeHtml(j.nome || '')} (${escapeHtml(j.faixa || '')})</span>
+            ${wpp ? `<a target="_blank" rel="noopener noreferrer" href="https://wa.me/55${wpp}?text=${encodeURIComponent('Oi ' + (j.nome || '') + ', sentimos sua falta no You!')}" class="text-xs font-semibold text-emerald-700 underline">Chamar no WhatsApp</a>` : ''}
+          </div>`;
+        }).join('');
+      }
+    }
+
+    onAuthStateChanged(auth, (user) => {
+      const loginEl = document.getElementById('tela-login');
+      const painelEl = document.getElementById('painel-lider');
+      if (user) {
+        loginEl.classList.add('hidden');
+        painelEl.classList.remove('hidden');
+        document.getElementById('lider-email-ativo').textContent = `Conectado como ${user.email}`;
+
+        if (!unsubJovens) {
+          unsubJovens = onSnapshot(collection(db, 'jovens'), (snap) => {
+            jovens = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+            renderJovens();
+            atualizarStats();
+          }, (err) => console.error('jovens:', err));
+        }
+        if (!unsubOracoes) {
+          unsubOracoes = onSnapshot(collection(db, 'pedidos_oracao'), (snap) => {
+            oracoes = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+            renderOracoes();
+            atualizarStats();
+          }, (err) => console.error('oracoes:', err));
+        }
+      } else {
+        loginEl.classList.remove('hidden');
+        painelEl.classList.add('hidden');
+        if (unsubJovens) { unsubJovens(); unsubJovens = null; }
+        if (unsubOracoes) { unsubOracoes(); unsubOracoes = null; }
+        jovens = []; oracoes = [];
+      }
+    });
+
+    document.getElementById('form-login').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const email = document.getElementById('login-email').value.trim();
+      const senha = document.getElementById('login-senha').value;
+      const erroEl = document.getElementById('login-erro');
+      erroEl.classList.add('hidden');
+      try {
+        await signInWithEmailAndPassword(auth, email, senha);
+      } catch {
+        erroEl.textContent = 'E-mail ou senha inválidos. Verifique seu cadastro no Firebase Authentication.';
+        erroEl.classList.remove('hidden');
+      }
+    });
+
+    window.fazerLogout = () => signOut(auth);
+
+    window.abrirModalJovem = () => {
+      document.getElementById('form-jovem').reset();
+      document.getElementById('jv-id').value = '';
+      document.getElementById('modal-jovem-titulo').textContent = 'Novo Jovem';
+      document.getElementById('modal-jovem').classList.remove('hidden');
+    };
+    window.fecharModalJovem = () => document.getElementById('modal-jovem').classList.add('hidden');
+    window.editarJovemPorId = (id) => {
+      const j = jovens.find(item => item.id === id);
+      if (!j) return;
+      document.getElementById('jv-id').value = j.id;
+      document.getElementById('jv-nome').value = j.nome || '';
+      document.getElementById('jv-nasc').value = j.nascimento || '';
+      document.getElementById('jv-faixa').value = j.faixa || '13-15';
+      document.getElementById('jv-whatsapp').value = j.whatsapp || '';
+      document.getElementById('jv-nome-pai').value = j.nomePai || '';
+      document.getElementById('jv-whatsapp-pai').value = j.whatsappPai || '';
+      document.getElementById('jv-foto').value = j.fotoUrl || '';
+      document.getElementById('jv-notas').value = j.notas || '';
+      document.getElementById('jv-sumido').checked = !!j.sumido;
+      document.getElementById('modal-jovem-titulo').textContent = 'Editar Jovem';
+      document.getElementById('modal-jovem').classList.remove('hidden');
+    };
+
+    document.getElementById('form-jovem').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const id = document.getElementById('jv-id').value;
+      const payload = {
+        nome: document.getElementById('jv-nome').value.trim(),
+        nascimento: document.getElementById('jv-nasc').value,
+        faixa: document.getElementById('jv-faixa').value,
+        whatsapp: document.getElementById('jv-whatsapp').value.trim(),
+        nomePai: document.getElementById('jv-nome-pai').value.trim(),
+        whatsappPai: document.getElementById('jv-whatsapp-pai').value.trim(),
+        fotoUrl: document.getElementById('jv-foto').value.trim(),
+        notas: document.getElementById('jv-notas').value.trim(),
+        sumido: document.getElementById('jv-sumido').checked
+      };
+      if (id) await updateDoc(doc(db, 'jovens', id), payload);
+      else await addDoc(collection(db, 'jovens'), { ...payload, criadoEm: serverTimestamp() });
+      fecharModalJovem();
+    });
+
+    window.alternarSumido = (id, status) => updateDoc(doc(db, 'jovens', id), { sumido: status });
+    window.marcarOracao = (id, lido) => updateDoc(doc(db, 'pedidos_oracao', id), { lido });
+    window.excluirDoc = async (col, id) => {
+      if (confirm('Deseja realmente excluir este item?')) await deleteDoc(doc(db, col, id));
+    };
+
+    document.getElementById('form-evento').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      await addDoc(collection(db, 'eventos'), {
+        titulo: document.getElementById('ev-titulo').value.trim(),
+        data: document.getElementById('ev-data').value,
+        hora: document.getElementById('ev-hora').value,
+        local: document.getElementById('ev-local').value.trim(),
+        faixa: document.getElementById('ev-faixa').value,
+        descricao: document.getElementById('ev-desc').value.trim(),
+        criadoEm: serverTimestamp()
+      });
+      e.target.reset();
+    });
+
+    document.getElementById('form-aviso').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      await addDoc(collection(db, 'avisos'), {
+        titulo: document.getElementById('av-titulo').value.trim(),
+        faixa: document.getElementById('av-faixa').value,
+        mensagem: document.getElementById('av-mensagem').value.trim(),
+        criadoEm: serverTimestamp()
+      });
+      e.target.reset();
+    });
+
+    window.abrirModalOracao = () => document.getElementById('modal-oracao').classList.remove('hidden');
+    window.fecharModalOracao = () => document.getElementById('modal-oracao').classList.add('hidden');
+    document.getElementById('form-oracao').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      await addDoc(collection(db, 'pedidos_oracao'), {
+        nome: document.getElementById('or-nome').value.trim(),
+        faixa: document.getElementById('or-faixa').value,
+        pedido: document.getElementById('or-pedido').value.trim(),
+        anonimo: document.getElementById('or-anonimo').checked,
+        lido: false,
+        criadoEm: serverTimestamp()
+      });
+      e.target.reset();
+      fecharModalOracao();
+      alert('Pedido enviado com carinho para a liderança!');
+    });
+  </script>
+</body>
+</html>
